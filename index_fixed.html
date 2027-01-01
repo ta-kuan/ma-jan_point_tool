@@ -4173,7 +4173,7 @@
         rikyo = Number(kyotakuRhen.value);
         kyotakuRm.textContent = "×" + rikyo;
         if (yonsan === 4) {
-          Number(tenU = uehen.value);
+          tenU = Number(uehen.value);
         }
         update();
         hensyuG.classList.add("off");
@@ -4253,6 +4253,7 @@
           rikyo += rihon;
           kyotakuRm.textContent = "×" + rikyo;
           rihon = 0;
+          Object.keys(rihoByPlayer).forEach((key) => rihoByPlayer[key] = 0);
         }
       });
       huturyu.addEventListener("click", () => {
@@ -4334,12 +4335,25 @@
           });
           update();
         }
+        if ((yonsan === 4 ? (tenM <= 0 || tenU <= 0 || tenH <= 0 || tenS <= 0) : (tenM <= 0 || tenH <= 0 || tenS <= 0)) && sw3.classList.contains("on")) {
+          syukyoku();
+          return;
+        }
+        const drawFinalRound = (yonsan <= kyoku && nansyu === 1) || (yonsan <= kyoku / 2 && nansyu === 2);
+        const drawTargetReached = yonsan === 4
+          ? (tenM >= agariten || tenU >= agariten || tenS >= agariten || tenH >= agariten)
+          : (tenM >= agariten || tenS >= agariten || tenH >= agariten);
+        if (drawFinalRound && drawTargetReached) {
+          syukyoku();
+          return;
+        }
         if ((migi.classList.contains("ton") && tenpaiM.classList.contains("on")) || (ue.classList.contains("ton") && tenpaiU.classList.contains("on")) || (hidari.classList.contains("ton") && tenpaiH.classList.contains("on")) || (sita.classList.contains("ton") && tenpaiS.classList.contains("on"))) {
           honba += 1;
           kyotakuHm.textContent = "×" + honba;
           rikyo += rihon;
           kyotakuRm.textContent = "×" + rikyo;
           rihon = 0;
+          Object.keys(rihoByPlayer).forEach((key) => rihoByPlayer[key] = 0);
         } else {
           if (((yonsan <= kyoku && nansyu === 1) || (yonsan <= kyoku / 2 && nansyu === 2)) && (yonsan === 4 ? (tenM >= agariten || tenU >= agariten || tenS >= agariten || tenH >= agariten) : (tenM >= agariten || tenS >= agariten || tenH >= agariten))) {
             syukyoku();
@@ -4355,6 +4369,7 @@
               nextH(ue);
               nextH(sita);
               nextH(hidari);
+              start += 1;
               if (start === 5) start = 1;
             } else {
               honba = 0;
@@ -4367,6 +4382,7 @@
               nextH(ue);
               nextH(sita);
               nextH(hidari);
+              start += 1;
               if (start === 5) start = 1;
             }
           }
