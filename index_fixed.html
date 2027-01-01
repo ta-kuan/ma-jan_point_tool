@@ -2757,20 +2757,19 @@
         [migizyun, sitazyun, hidarizyun, uezyun].forEach((el) => {
           el.classList.remove(...zyunclasses);
         });
-        const rankBonus = rikyo * 1000;
-        rankTargets
-          .slice()
-          .sort((a, b) => {
-            const aTen = a.ten + (rankTargets[0] === a ? rankBonus : 0);
-            const bTen = b.ten + (rankTargets[0] === b ? rankBonus : 0);
-            if (aTen !== bTen) {
-              return bTen - aTen;
-            }
-            return b.kitya - a.kitya;
-          })
-          .forEach((target, index) => {
-            target.el.classList.add(zyunclasses[index]);
-          });
+         const ordered = rankTargets.slice().sort((a, b) => {
+          if (a.ten !== b.ten) {
+            return b.ten - a.ten;
+          }
+          return b.kitya - a.kitya;
+        });
+        // 供託は最終的な1位へ加算する（順位決定は本来の点数順を維持）。
+        if (ordered.length > 0 && rikyo > 0) {
+          ordered[0].ten += rikyo * 1000;
+        }
+        ordered.forEach((target, index) => {
+          target.el.classList.add(zyunclasses[index]);
+        });
         saiarea.classList.add("syuu");
         kesuB();
         sai1.classList.add("off");
@@ -3539,7 +3538,7 @@
               [1,2,3].filter(k => k !== dealerKey).forEach(k => applyChonbo(k, payChild, "C"));
             }
           }
-        }        }
+        }
         tokuten.classList.add("off");
         tokutentop.classList.add("off");
         saiarea.classList.remove("off");
@@ -3572,18 +3571,17 @@
           me1.classList.remove(...saiclasses);
           me2.classList.remove(...saiclasses);
           rihon = 0;
-          rikyo = 0;
-          kyotakuRm.textContent = "×" + rikyo;
+           let ended = false;
           if (select1.value !== "21") {
             if (oya === 1) {
               honba += 1;
               kyotakuHm.textContent = "×" + honba;
               if (((yonsan <= kyoku && nansyu === 1) || (yonsan <= kyoku / 2 && nansyu === 2)) && (yonsan === 4 ? (tenM >= agariten || tenU >= agariten || tenS >= agariten || tenH >= agariten) : (tenM >= agariten || tenS >= agariten || tenH >= agariten))) {
-                syukyoku();
+                ended = true;
               }
             } else {
               if (((yonsan <= kyoku && nansyu === 1) || (yonsan <= kyoku / 2 && nansyu === 2)) && (yonsan === 4 ? (tenM >= agariten || tenU >= agariten || tenS >= agariten || tenH >= agariten) : (tenM >= agariten || tenS >= agariten || tenH >= agariten))) {
-                syukyoku();
+                ended = true;
               } else {
                 honba = 0;
                 kyotakuHm.textContent = "×" + honba;
@@ -3598,8 +3596,13 @@
             }
           }
           if ((yonsan === 4 ? (tenM <= 0 || tenU <= 0 || tenH <= 0 || tenS <= 0) : (tenM <= 0 || tenH <= 0 || tenS <= 0)) && sw3.classList.contains("on")) {
+            ended = true;
+          }
+          if (ended) {
             syukyoku();
           }
+          rikyo = 0;
+          kyotakuRm.textContent = "×" + rikyo;
           oya = 0;
         }, 5000);
       });
