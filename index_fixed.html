@@ -3787,7 +3787,28 @@
               uemai.classList.remove("off");
             }
           }
+         if (hora === 1 && select1.value === "21") {
+          const offender = horaWho;
+          const active = activePlayerKeys();
+          const dealer = active.find((key) => playerElement(key).classList.contains("ton"));
+          const receivers = active.filter((key) => key !== offender);
+          addPlayerPoints(offender, map);
+          showWinMark(offender, map);
+          if (active.length === 4) {
+            if (offender === dealer) {
+              receivers.forEach((key) => { addPlayerPoints(key, 4000); showWinMark(key, 4000); });
+            } else {
+              receivers.forEach((key) => { const amount = key === dealer ? 4000 : 2000; addPlayerPoints(key, amount); showWinMark(key, amount); });
+            }
+          } else {
+            const each = (offender === dealer ? 12000 : 8000) / receivers.length;
+            receivers.forEach((key) => { addPlayerPoints(key, each); showWinMark(key, each); });
+          }
+          Object.entries(rihoByPlayer).forEach(([key, amount]) => { if (amount > 0) addPlayerPoints(Number(key), amount * 1000); });
+          rihon = 0;
+          Object.keys(rihoByPlayer).forEach((key) => rihoByPlayer[key] = 0);
         }
+       }
         tokuten.classList.add("off");
         tokutentop.classList.add("off");
         saiarea.classList.remove("off");
