@@ -2757,17 +2757,23 @@
         [migizyun, sitazyun, hidarizyun, uezyun].forEach((el) => {
           el.classList.remove(...zyunclasses);
         });
-        rankTargets
-          .slice()
-          .sort((a, b) => {
-            if (a.ten !== b.ten) {
-              return b.ten - a.ten;
-            }
-            return b.kitya - a.kitya;
-          })
-          .forEach((target, index) => {
-            target.el.classList.add(zyunclasses[index]);
-          });
+        const ordered = rankTargets.slice().sort((a, b) => {
+          if (a.ten !== b.ten) {
+            return b.ten - a.ten;
+          }
+          return b.kitya - a.kitya;
+        });
+        if (ordered.length > 0 && rikyo > 0) {
+          ordered[0].ten += rikyo * 1000;
+        }
+        ordered.slice().sort((a, b) => {
+          if (a.ten !== b.ten) {
+            return b.ten - a.ten;
+          }
+          return b.kitya - a.kitya;
+        }).forEach((target, index) => {
+          target.el.classList.add(zyunclasses[index]);
+        });
         saiarea.classList.add("syuu");
         kesuB();
         sai1.classList.add("off");
@@ -2976,8 +2982,12 @@
         }
       });
       tensun.addEventListener("change", function () {
-        map = tensun.value;
-        pay = [(Math.ceil(map / yonsan * 2 / 100) * 100),(Math.ceil(map / yonsan / 100) * 100)];
+        map = Number(tensun.value);
+        if (hora === 0) {
+          pay = [map];
+        } else {
+          pay = [(Math.ceil(map / yonsan * 2 / 100) * 100),(Math.ceil(map / yonsan / 100) * 100)];
+        }
       });
       kettei.addEventListener("click", function () {
         han = Number(select1.value);
@@ -3368,59 +3378,59 @@
           if (oya === 1) {
             switch (horaWho) {
               case 1:
-                tenU -= pay[0];
-                tenS -= pay[0];
-                tenH -= pay[0];
+                tenU += pay[0];
+                tenS += pay[0];
+                tenH += pay[0];
                 tenM += map;
                 uemai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 migimai.classList.add("blue");
-                uemai.textContent = "+" + (pay[0] * -1);
-                sitamai.textContent = "+" + (pay[0] * -1);
-                hidarimai.textContent = "+" + (pay[0] * -1);
+                uemai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[0];
                 migimai.textContent = map;
                 break;
               case 2:
-                tenM -= pay[0];
-                tenS -= pay[0];
-                tenH -= pay[0];
+                tenM += pay[0];
+                tenS += pay[0];
+                tenH += pay[0];
                 tenU += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("blue");
                 uemai.classList.add("red");
-                migimai.textContent = "+" + (pay[0] * -1);
-                sitamai.textContent = "+" + (pay[0] * -1);
-                hidarimai.textContent = "+" + (pay[0] * -1);
+                migimai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[0];
                 uemai.textContent = map;
                 break;
               case 3:
-                tenM -= pay[0];
-                tenH -= pay[0];
-                tenU -= pay[0];
+                tenM += pay[0];
+                tenH += pay[0];
+                tenU += pay[0];
                 tenS += map;
                 migimai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("red");
                 sitamai.classList.add("blue");
-                migimai.textContent = "+" + (pay[0] * -1);
-                uemai.textContent = "+" + (pay[0] * -1);
-                hidarimai.textContent = "+" + (pay[0] * -1);
+                migimai.textContent = "+" + pay[0];
+                uemai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[0];
                 sitamai.textContent = map;
                 break;
               case 4:
-                tenM -= pay[0];
-                tenS -= pay[0];
-                tenU -= pay[0];
+                tenM += pay[0];
+                tenS += pay[0];
+                tenU += pay[0];
                 tenH += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("blue");
-                migimai.textContent = "+" + (pay[0] * -1);
-                sitamai.textContent = "+" + (pay[0] * -1);
-                uemai.textContent = "+" + (pay[0] * -1);
+                migimai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[0];
+                uemai.textContent = "+" + pay[0];
                 hidarimai.textContent = map;
                 break;
             }
@@ -3433,166 +3443,166 @@
           } else if (oya === 0) {
             if (horaWho === 1) {
               if (ue.classList.contains("ton")) {
-                tenU -= pay[0];
-                tenS -= pay[1];
-                tenH -= pay[1];
+                tenU += pay[0];
+                tenS += pay[1];
+                tenH += pay[1];
                 tenM += map;
                 uemai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 migimai.classList.add("blue");
-                uemai.textContent = "+" + (pay[0] * -1);
-                sitamai.textContent = "+" + (pay[1] * -1);
-                hidarimai.textContent = "+" + (pay[1] * -1);
+                uemai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[1];
                 migimai.textContent = map;
               } else if (sita.classList.contains("ton")) {
-                tenU -= pay[1];
-                tenS -= pay[0];
-                tenH -= pay[1];
+                tenU += pay[1];
+                tenS += pay[0];
+                tenH += pay[1];
                 tenM += map;
                 uemai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 migimai.classList.add("blue");
-                uemai.textContent = "+" + (pay[1] * -1);
-                sitamai.textContent = "+" + (pay[0] * -1);
-                hidarimai.textContent = "+" + (pay[1] * -1);
+                uemai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[1];
                 migimai.textContent = map;
               } else if (hidari.classList.contains("ton")) {
-                tenU -= pay[1];
-                tenS -= pay[1];
-                tenH -= pay[0];
+                tenU += pay[1];
+                tenS += pay[1];
+                tenH += pay[0];
                 tenM += map;
                 uemai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 migimai.classList.add("blue");
-                uemai.textContent = "+" + (pay[1] * -1);
-                sitamai.textContent = "+" + (pay[1] * -1);
-                hidarimai.textContent = "+" + (pay[0] * -1);
+                uemai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[0];
                 migimai.textContent = map;
               }
             } else if (horaWho === 2) {
               if (migi.classList.contains("ton")) {
-                tenM -= pay[0];
-                tenS -= pay[1];
-                tenH -= pay[1];
+                tenM += pay[0];
+                tenS += pay[1];
+                tenH += pay[1];
                 tenU += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 uemai.classList.add("blue");
-                migimai.textContent = "+" + (pay[0] * -1);
-                sitamai.textContent = "+" + (pay[1] * -1);
-                hidarimai.textContent = "+" + (pay[1] * -1);
+                migimai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[1];
                 uemai.textContent = map;
               } else if (sita.classList.contains("ton")) {
-                tenM -= pay[1];
-                tenS -= pay[0];
-                tenH -= pay[1];
+                tenM += pay[1];
+                tenS += pay[0];
+                tenH += pay[1];
                 tenU += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 uemai.classList.add("blue");
-                migimai.textContent = "+" + (pay[1] * -1);
-                sitamai.textContent = "+" + (pay[0] * -1);
-                hidarimai.textContent = "+" + (pay[1] * -1);
+                migimai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[1];
                 uemai.textContent = map;
               } else if (hidari.classList.contains("ton")) {
-                tenM -= pay[1];
-                tenS -= pay[1];
-                tenH -= pay[0];
+                tenM += pay[1];
+                tenS += pay[1];
+                tenH += pay[0];
                 tenU += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 uemai.classList.add("blue");
-                migimai.textContent = "+" + (pay[1] * -1);
-                sitamai.textContent = "+" + (pay[1] * -1);
-                hidarimai.textContent = "+" + (pay[0] * -1);
+                migimai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[0];
                 uemai.textContent = map;
               }
             } else if (horaWho === 3) {
               if (migi.classList.contains("ton")) {
-                tenM -= pay[0];
-                tenH -= pay[1];
-                tenU -= pay[1];
+                tenM += pay[0];
+                tenH += pay[1];
+                tenU += pay[1];
                 tenS += map;
                 migimai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("red");
                 sitamai.classList.add("blue");
-                migimai.textContent = "+" + (pay[0] * -1);
-                hidarimai.textContent = "+" + (pay[1] * -1);
-                uemai.textContent = "+" + (pay[1] * -1);
+                migimai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[1];
+                uemai.textContent = "+" + pay[1];
                 sitamai.textContent = map;
               } else if (hidari.classList.contains("ton")) {
-                tenM -= pay[1];
-                tenH -= pay[0];
-                tenU -= pay[1];
+                tenM += pay[1];
+                tenH += pay[0];
+                tenU += pay[1];
                 tenS += map;
                 migimai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("red");
                 sitamai.classList.add("blue");
-                migimai.textContent = "+" + (pay[1] * -1);
-                hidarimai.textContent = "+" + (pay[0] * -1);
-                uemai.textContent = "+" + (pay[1] * -1);
+                migimai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[0];
+                uemai.textContent = "+" + pay[1];
                 sitamai.textContent = map;
               } else if (ue.classList.contains("ton")) {
-                tenM -= pay[1];
-                tenH -= pay[1];
-                tenU -= pay[0];
+                tenM += pay[1];
+                tenH += pay[1];
+                tenU += pay[0];
                 tenS += map;
                 migimai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("red");
                 sitamai.classList.add("blue");
-                migimai.textContent = "+" + (pay[1] * -1);
-                hidarimai.textContent = "+" + (pay[1] * -1);
-                uemai.textContent = "+" + (pay[0] * -1);
+                migimai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[1];
+                uemai.textContent = "+" + pay[0];
                 sitamai.textContent = map;
               }
             } else if (horaWho === 4) {
               if (migi.classList.contains("ton")) {
-                tenM -= pay[0];
-                tenS -= pay[1];
-                tenU -= pay[1];
+                tenM += pay[0];
+                tenS += pay[1];
+                tenU += pay[1];
                 tenH += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("blue");
-                migimai.textContent = "+" + (pay[0] * -1);
-                sitamai.textContent = "+" + (pay[1] * -1);
-                uemai.textContent = "+" + (pay[1] * -1);
+                migimai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[1];
+                uemai.textContent = "+" + pay[1];
                 hidarimai.textContent = map;
               } else if (sita.classList.contains("ton")) {
-                tenM -= pay[1];
-                tenS -= pay[0];
-                tenU -= pay[1];
+                tenM += pay[1];
+                tenS += pay[0];
+                tenU += pay[1];
                 tenH += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("blue");
-                migimai.textContent = "+" + (pay[1] * -1);
-                sitamai.textContent = "+" + (pay[0] * -1);
-                uemai.textContent = "+" + (pay[1] * -1);
+                migimai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[0];
+                uemai.textContent = "+" + pay[1];
                 hidarimai.textContent = map;
               } else if (ue.classList.contains("ton")) {
-                tenM -= pay[1];
-                tenS -= pay[1];
-                tenU -= pay[0];
+                tenM += pay[1];
+                tenS += pay[1];
+                tenU += pay[0];
                 tenH += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("blue");
-                migimai.textContent = "+" + (pay[1] * -1);
-                sitamai.textContent = "+" + (pay[1] * -1);
-                uemai.textContent = "+" + (pay[0] * -1);
+                migimai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[1];
+                uemai.textContent = "+" + pay[0];
                 hidarimai.textContent = map;
               }
             }
@@ -3661,7 +3671,7 @@
               }
             }
           }
-          if ((yonsan === 4 ? (tenM < 0 || tenU < 0 || tenH < 0 || tenS < 0) : (tenM < 0 || tenH < 0 || tenS < 0)) && sw3.classList.contains("on")) {
+          if ((yonsan === 4 ? (tenM <= 0 || tenU <= 0 || tenH <= 0 || tenS <= 0) : (tenM <= 0 || tenH <= 0 || tenS <= 0)) && sw3.classList.contains("on")) {
             syukyoku();
           }
           oya = 0;
@@ -4016,11 +4026,11 @@
       });
       syokiten.addEventListener("change", () => {
         motiten = Number(syokiten.value);
-        tenM = motiten;
-        tenU = motiten;
-        tenH = motiten;
-        tenS = motiten;
         if (kaisi === 0) {
+          tenM = motiten;
+          tenU = motiten;
+          tenH = motiten;
+          tenS = motiten;
           update();
         }
         savedata();
