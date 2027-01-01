@@ -1907,6 +1907,7 @@
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
+              <option value="4">4</option>
             </select>
             <label for="minkan" class="ymkL">明槓</label>
             <select id="minkan">
@@ -1914,6 +1915,7 @@
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
+              <option value="4">4</option>
             </select>
             <label for="anko" class="yakL">暗槓</label>
             <select id="ankan">
@@ -1921,6 +1923,7 @@
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
+              <option value="4">4</option>
             </select>
             <br>
             <span class="tyuL">　中張牌</span>
@@ -1939,6 +1942,7 @@
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
+              <option value="4">4</option>
             </select>
             <label for="minkant" class="tmkL">明槓</label>
             <select id="minkant">
@@ -1946,6 +1950,7 @@
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
+              <option value="4">4</option>
             </select>
             <label for="ankot" class="takL">暗槓</label>
             <select id="ankant">
@@ -1953,6 +1958,7 @@
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
+              <option value="4">4</option>
             </select>
             <br>
             <br>
@@ -1987,7 +1993,7 @@
       </div>
       <div class="nyuryoku">
         <lavel for="tensun" class="tensunL">点数</lavel>
-        <input id="tensun" class="tensun" type="number" step="1000">
+        <input id="tensun" class="tensun" type="number" step="100">
       </div>
       <span class="tensu">点数：</span>
       <span id="tensuH" class="tensuH"></span>
@@ -2262,6 +2268,164 @@
       const uemai = document.querySelector(".uemai");
       const sitamai = document.querySelector(".sitamai");
       let whori = 0;
+      let manualInputValid = false;
+      let multipleRonRecords = [];
+      let multipleRonPayer = 0;
+      let rihoByPlayer = {1: 0, 2: 0, 3: 0, 4: 0};
+
+      function activePlayerKeys() {
+        return yonsan === 4 ? [1, 2, 3, 4] : [1, 3, 4];
+      }
+      function playerElement(key) {
+        if (key === 1) return migi;
+        if (key === 2) return ue;
+        if (key === 3) return sita;
+        return hidari;
+      }
+      function scoreMarkElement(key) {
+        if (key === 1) return migimai;
+        if (key === 2) return uemai;
+        if (key === 3) return sitamai;
+        return hidarimai;
+      }
+      function addPlayerPoints(key, delta) {
+        if (key === 1) tenM += delta;
+        else if (key === 2) tenU += delta;
+        else if (key === 3) tenS += delta;
+        else if (key === 4) tenH += delta;
+      }
+      function clearWinMarks() {
+        [migimai, uemai, sitamai, hidarimai].forEach((el) => {
+          el.classList.remove("red");
+          el.classList.remove("blue");
+          el.classList.add("off");
+        });
+      }
+      function showWinMark(key, delta) {
+        const el = scoreMarkElement(key);
+        el.classList.add(delta >= 0 ? "red" : "blue");
+        el.textContent = (delta >= 0 ? "+" : "") + delta;
+        el.classList.remove("off");
+      }
+      function absolutePayer(winner, relativePayer) {
+        const map = {
+          1: {1: 3, 2: 4, 3: 2},
+          2: {1: 1, 2: 3, 3: 4},
+          3: {1: 4, 2: 2, 3: 1},
+          4: {1: 1, 2: 3, 3: 2}
+        };
+        return map[winner] ? (map[winner][relativePayer] || 0) : 0;
+      }
+      function validMeldInput() {
+        if (!tokutentopH.classList.contains("toggleT") || han >= 5 || tokusyu.value !== "なし") return true;
+        const total =
+          Number(select11.value) + Number(select12.value) + Number(select13.value) + Number(select14.value) +
+          Number(select15.value) + Number(select16.value) + Number(select17.value) + Number(select18.value);
+        return total === 4;
+      }
+      function tsumoPaymentsFromBase(baseValue) {
+        const up = (v) => Math.ceil(v / 100) * 100;
+        if (yonsan === 4) {
+          if (oya === 1) {
+            const p = up(baseValue * 2);
+            return {pay:[p,p,p], total:p*3};
+          }
+          const po = up(baseValue * 2);
+          const pc = up(baseValue);
+          return {pay:[po,pc,pc], total:po+pc*2};
+        }
+        if (sw1.classList.contains("on")) {
+          if (oya === 1) {
+            const p = up(baseValue * 2);
+            return {pay:[p,p], total:p*2};
+          }
+          const po = up(baseValue * 2);
+          const pc = up(baseValue);
+          return {pay:[po,pc], total:po+pc};
+        }
+        if (oya === 1) {
+          const p = up(baseValue * 3);
+          return {pay:[p,p], total:p*2};
+        }
+        const po = up(baseValue * 2.5);
+        const pc = up(baseValue * 1.5);
+        return {pay:[po,pc], total:po+pc};
+      }
+      function tsumoPaymentsFromTotal(total) {
+        const value = Number(total);
+        if (!Number.isFinite(value) || value <= 0 || value % 100 !== 0) return null;
+        for (let b = 1; b <= 8000; b += 1) {
+          const r = tsumoPaymentsFromBase(b);
+          if (r.total === value) return r;
+        }
+        return null;
+      }
+      function resetMultipleRon() {
+        multipleRonRecords = [];
+        multipleRonPayer = 0;
+      }
+      function showNextRonCandidates() {
+        kesuB();
+        [hoM,hoU,hoS,hoH].forEach((el) => el.classList.add("off"));
+        const winners = new Set(multipleRonRecords.map((r) => r.winner));
+        activePlayerKeys().forEach((key) => {
+          if (winners.has(key)) return;
+          if (key === 1) hoM.classList.remove("off");
+          else if (key === 2) hoU.classList.remove("off");
+          else if (key === 3) hoS.classList.remove("off");
+          else hoH.classList.remove("off");
+        });
+      }
+      function finishMultipleRon(records) {
+        const dealerWin = records.some((r) => r.isOya);
+        const riichiBonus = (rihon + rikyo) * 1000;
+        clearWinMarks();
+        records.forEach((r,index) => {
+          const gain = r.map + (honba * 300) + (index === 0 ? riichiBonus : 0);
+          addPlayerPoints(r.winner,gain);
+          addPlayerPoints(r.payer,-(r.map + honba * 300));
+          showWinMark(r.winner,gain);
+          showWinMark(r.payer,-(r.map + honba * 300));
+        });
+        update();
+        tokuten.classList.add("off");
+        tokutentop.classList.add("off");
+        tokutenKettei.classList.add("off");
+        tokutenKetteiK.classList.add("off");
+        [hoM,hoU,hoS,hoH].forEach((el) => el.classList.add("off"));
+        setTimeout(() => {
+          clearWinMarks();
+          saiarea.classList.remove("notclick");
+          sai1.classList.remove("off");
+          sai2.classList.remove("off");
+          saiareaB = 1;
+          me1.classList.remove(...saiclasses);
+          me2.classList.remove(...saiclasses);
+          rihon = 0;
+          rikyo = 0;
+          kyotakuRm.textContent = "×" + rikyo;
+          Object.keys(rihoByPlayer).forEach((key) => rihoByPlayer[key] = 0);
+          if (dealerWin) {
+            honba += 1;
+          } else {
+            honba = 0;
+            kyoku += 1;
+            nextH(migi);
+            nextH(ue);
+            nextH(sita);
+            nextH(hidari);
+            start += 1;
+            if (start === 5) start = 1;
+          }
+          kyotakuHm.textContent = "×" + honba;
+          const busted = yonsan === 4 ? (tenM <= 0 || tenU <= 0 || tenH <= 0 || tenS <= 0) : (tenM <= 0 || tenH <= 0 || tenS <= 0);
+          const target = yonsan === 4 ? (tenM >= agariten || tenU >= agariten || tenH >= agariten || tenS >= agariten) : (tenM >= agariten || tenH >= agariten || tenS >= agariten);
+          const finalRound = (yonsan <= kyoku && nansyu === 1) || (yonsan <= kyoku / 2 && nansyu === 2);
+          resetMultipleRon();
+          oya = 0;
+          if ((busted && sw3.classList.contains("on")) || (finalRound && target)) syukyoku();
+        },5000);
+      }
       
       number_player.classList.remove("off");
       center.classList.add("off");
@@ -2757,17 +2921,23 @@
         [migizyun, sitazyun, hidarizyun, uezyun].forEach((el) => {
           el.classList.remove(...zyunclasses);
         });
-        rankTargets
-          .slice()
-          .sort((a, b) => {
-            if (a.ten !== b.ten) {
-              return b.ten - a.ten;
-            }
-            return b.kitya - a.kitya;
-          })
-          .forEach((target, index) => {
-            target.el.classList.add(zyunclasses[index]);
-          });
+        const ordered = rankTargets.slice().sort((a, b) => {
+          if (a.ten !== b.ten) {
+            return b.ten - a.ten;
+          }
+          return b.kitya - a.kitya;
+        });
+        if (ordered.length > 0 && rikyo > 0) {
+          ordered[0].ten += rikyo * 1000;
+        }
+        ordered.slice().sort((a, b) => {
+          if (a.ten !== b.ten) {
+            return b.ten - a.ten;
+          }
+          return b.kitya - a.kitya;
+        }).forEach((target, index) => {
+          target.el.classList.add(zyunclasses[index]);
+        });
         saiarea.classList.add("syuu");
         kesuB();
         sai1.classList.add("off");
@@ -2852,6 +3022,7 @@
           tenS -= 1000;
         }
         rihon += 1;
+        rihoByPlayer[whori] += 1;
         rikaku.classList.add("off");
         update();
       });
@@ -2873,7 +3044,8 @@
           riboS.classList.remove("off");
           tenS -= 2000;
         }
-        rihon += 1;
+        rihon += 2;
+        rihoByPlayer[whori] += 2;
         rikaku.classList.add("off");
         update();
       });
@@ -2882,9 +3054,7 @@
         tokutenGriset();
         tokuten.classList.remove("off");
         tokutentop.classList.remove("off");
-        if (migi.classList.contains("ton")) {
-          oya = 1;
-        }
+        oya = migi.classList.contains("ton") ? 1 : 0;
         horaWho = 1;
         keisanT();
       });
@@ -2893,9 +3063,7 @@
         tokutenGriset();
         tokuten.classList.remove("off");
         tokutentop.classList.remove("off");
-        if (ue.classList.contains("ton")) {
-          oya = 1;
-        }
+        oya = ue.classList.contains("ton") ? 1 : 0;
         horaWho = 2;
         keisanT();
       });
@@ -2904,9 +3072,7 @@
         tokutenGriset();
         tokuten.classList.remove("off");
         tokutentop.classList.remove("off");
-        if (sita.classList.contains("ton")) {
-          oya = 1;
-        }
+        oya = sita.classList.contains("ton") ? 1 : 0;
         horaWho = 3;
         keisanT();
       });
@@ -2915,9 +3081,7 @@
         tokutenGriset();
         tokuten.classList.remove("off");
         tokutentop.classList.remove("off");
-        if (hidari.classList.contains("ton")) {
-          oya = 1;
-        }
+        oya = hidari.classList.contains("ton") ? 1 : 0;
         horaWho = 4;
         keisanT();
       });
@@ -2971,17 +3135,29 @@
           hansuL.classList.add("off");
           huro.classList.add("off");
           map = 0;
-          pay = [0,0];
-          tensun.value = "0";
+          pay = [];
+          manualInputValid = false;
+          tensun.value = "";
         }
       });
       tensun.addEventListener("change", function () {
-        map = tensun.value;
-        pay = [(Math.ceil(map / yonsan * 2 / 100) * 100),(Math.ceil(map / yonsan / 100) * 100)];
+        map = Number(tensun.value);
+        manualInputValid = false;
+        if (!Number.isFinite(map) || map <= 0) { pay = []; return; }
+        if (hora === 0) { pay = [map]; manualInputValid = true; return; }
+        const result = tsumoPaymentsFromTotal(map);
+        if (!result) { pay = []; return; }
+        pay = result.pay;
+        map = result.total;
+        manualInputValid = true;
       });
       kettei.addEventListener("click", function () {
         han = Number(select1.value);
-        if (!Number.isNaN(map) && ((tokutentopH.classList.contains("toggleT") && (han >= 5 || (0 < han && han < 5 && ((tokusyu.value !== "なし") || (tokusyu.value === "なし" && select19.value !== "0" && select20.value !== "0"))))) || (tokutentopM.classList.contains("toggleT") && han > 0 && ((0 < han && han < 5 && select2.value !== "符") || (han >= 5))) || (tokutentopC.classList.contains("toggleT")))) {
+        if (multipleRonRecords.length > 0 && hora === 0 && hozyuWho !== 0) {
+          const currentPayer = absolutePayer(horaWho, hozyuWho);
+          if (currentPayer !== multipleRonPayer) { alert("複数ロンでは同じ放銃者を選択してください。"); return; }
+        }
+        if (Number.isFinite(map) && ((tokutentopH.classList.contains("toggleT") && (han >= 5 || (0 < han && han < 5 && ((tokusyu.value !== "なし") || (tokusyu.value === "なし" && select19.value !== "0" && select20.value !== "0" && validMeldInput()))))) || (tokutentopM.classList.contains("toggleT") && han > 0 && ((0 < han && han < 5 && select2.value !== "符") || (han >= 5))) || (tokutentopC.classList.contains("toggleT") && manualInputValid))) {
           if (hora === 1 || hozyuWho !== 0) {
             tokutenKettei.classList.remove("off");
             tokutenKetteiK.classList.remove("off");
@@ -3005,10 +3181,10 @@
             }
           }
         }
-        if (select1.value === "21") {
-          hukusu.classList.add("off");
-        } else {
+        if (hora === 0 && select1.value !== "21" && Number.isFinite(map) && pay.length === 1) {
           hukusu.classList.remove("off");
+        } else {
+          hukusu.classList.add("off");
         }
         if (tokutentopC.classList.contains("toggleT")) {
           map = Number(tensun.value);
@@ -3019,10 +3195,53 @@
         tokutenKetteiK.classList.add("off");
       });
       kyanseru.addEventListener("click", function () {
+        resetMultipleRon();
         tokutenKettei.classList.add("off");
         tokutenKetteiK.classList.add("off");
       });
+      hukusu.addEventListener("click", function () {
+        if (hora !== 0 || select1.value === "21" || !Number.isFinite(map) || pay.length !== 1 || hozyuWho === 0) return;
+        const payer = absolutePayer(horaWho, hozyuWho);
+        if (multipleRonRecords.length === 0) multipleRonPayer = payer;
+        if (payer !== multipleRonPayer) { alert("複数ロンでは同じ放銃者を選択してください。"); return; }
+        multipleRonRecords.push({winner:horaWho,payer:payer,map:Number(map),isOya:oya===1});
+        tokuten.classList.add("off");
+        tokutentop.classList.add("off");
+        tokutenKettei.classList.add("off");
+        tokutenKetteiK.classList.add("off");
+        hukusu.classList.add("off");
+        if (multipleRonRecords.length >= activePlayerKeys().length - 1) finishMultipleRon(multipleRonRecords.slice());
+        else showNextRonCandidates();
+      });
       kakutei.addEventListener("click", function () {
+        if (hora === 1 && select1.value === "21") {
+          const offender = horaWho;
+          const active = activePlayerKeys();
+          const dealer = active.find((key) => playerElement(key).classList.contains("ton"));
+          const receivers = active.filter((key) => key !== offender);
+          addPlayerPoints(offender, map);
+          showWinMark(offender, map);
+          if (active.length === 4) {
+            if (offender === dealer) {
+              receivers.forEach((key) => { addPlayerPoints(key, 4000); showWinMark(key, 4000); });
+            } else {
+              receivers.forEach((key) => { const amount = key === dealer ? 4000 : 2000; addPlayerPoints(key, amount); showWinMark(key, amount); });
+            }
+          } else {
+            const each = (offender === dealer ? 12000 : 8000) / receivers.length;
+            receivers.forEach((key) => { addPlayerPoints(key, each); showWinMark(key, each); });
+          }
+          Object.entries(rihoByPlayer).forEach(([key, amount]) => { if (amount > 0) addPlayerPoints(Number(key), amount * 1000); });
+          rihon = 0;
+          Object.keys(rihoByPlayer).forEach((key) => rihoByPlayer[key] = 0);
+        }
+        if (multipleRonRecords.length > 0 && hora === 0) {
+          const payer = absolutePayer(horaWho, hozyuWho);
+          if (payer !== multipleRonPayer) { alert("複数ロンでは同じ放銃者を選択してください。"); return; }
+          multipleRonRecords.push({winner:horaWho,payer:payer,map:Number(map),isOya:oya===1});
+          finishMultipleRon(multipleRonRecords.slice());
+          return;
+        }
         if (hora === 0) {
           if (horaWho === 1) {
             tenM += map + ((rihon + rikyo) * 1000) + honbaten;
@@ -3364,63 +3583,63 @@
               uemai.classList.remove("off");
             }
           }
-        } else if (hora === 1 && select1.value === "21") {
+        } else if (hora === 1 && select1.value === "21" && false) {
           if (oya === 1) {
             switch (horaWho) {
               case 1:
-                tenU -= pay[0];
-                tenS -= pay[0];
-                tenH -= pay[0];
+                tenU += pay[0];
+                tenS += pay[0];
+                tenH += pay[0];
                 tenM += map;
                 uemai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 migimai.classList.add("blue");
-                uemai.textContent = "+" + (pay[0] * -1);
-                sitamai.textContent = "+" + (pay[0] * -1);
-                hidarimai.textContent = "+" + (pay[0] * -1);
+                uemai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[0];
                 migimai.textContent = map;
                 break;
               case 2:
-                tenM -= pay[0];
-                tenS -= pay[0];
-                tenH -= pay[0];
+                tenM += pay[0];
+                tenS += pay[0];
+                tenH += pay[0];
                 tenU += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("blue");
                 uemai.classList.add("red");
-                migimai.textContent = "+" + (pay[0] * -1);
-                sitamai.textContent = "+" + (pay[0] * -1);
-                hidarimai.textContent = "+" + (pay[0] * -1);
+                migimai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[0];
                 uemai.textContent = map;
                 break;
               case 3:
-                tenM -= pay[0];
-                tenH -= pay[0];
-                tenU -= pay[0];
+                tenM += pay[0];
+                tenH += pay[0];
+                tenU += pay[0];
                 tenS += map;
                 migimai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("red");
                 sitamai.classList.add("blue");
-                migimai.textContent = "+" + (pay[0] * -1);
-                uemai.textContent = "+" + (pay[0] * -1);
-                hidarimai.textContent = "+" + (pay[0] * -1);
+                migimai.textContent = "+" + pay[0];
+                uemai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[0];
                 sitamai.textContent = map;
                 break;
               case 4:
-                tenM -= pay[0];
-                tenS -= pay[0];
-                tenU -= pay[0];
+                tenM += pay[0];
+                tenS += pay[0];
+                tenU += pay[0];
                 tenH += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("blue");
-                migimai.textContent = "+" + (pay[0] * -1);
-                sitamai.textContent = "+" + (pay[0] * -1);
-                uemai.textContent = "+" + (pay[0] * -1);
+                migimai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[0];
+                uemai.textContent = "+" + pay[0];
                 hidarimai.textContent = map;
                 break;
             }
@@ -3433,166 +3652,166 @@
           } else if (oya === 0) {
             if (horaWho === 1) {
               if (ue.classList.contains("ton")) {
-                tenU -= pay[0];
-                tenS -= pay[1];
-                tenH -= pay[1];
+                tenU += pay[0];
+                tenS += pay[1];
+                tenH += pay[1];
                 tenM += map;
                 uemai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 migimai.classList.add("blue");
-                uemai.textContent = "+" + (pay[0] * -1);
-                sitamai.textContent = "+" + (pay[1] * -1);
-                hidarimai.textContent = "+" + (pay[1] * -1);
+                uemai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[1];
                 migimai.textContent = map;
               } else if (sita.classList.contains("ton")) {
-                tenU -= pay[1];
-                tenS -= pay[0];
-                tenH -= pay[1];
+                tenU += pay[1];
+                tenS += pay[0];
+                tenH += pay[1];
                 tenM += map;
                 uemai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 migimai.classList.add("blue");
-                uemai.textContent = "+" + (pay[1] * -1);
-                sitamai.textContent = "+" + (pay[0] * -1);
-                hidarimai.textContent = "+" + (pay[1] * -1);
+                uemai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[1];
                 migimai.textContent = map;
               } else if (hidari.classList.contains("ton")) {
-                tenU -= pay[1];
-                tenS -= pay[1];
-                tenH -= pay[0];
+                tenU += pay[1];
+                tenS += pay[1];
+                tenH += pay[0];
                 tenM += map;
                 uemai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 migimai.classList.add("blue");
-                uemai.textContent = "+" + (pay[1] * -1);
-                sitamai.textContent = "+" + (pay[1] * -1);
-                hidarimai.textContent = "+" + (pay[0] * -1);
+                uemai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[0];
                 migimai.textContent = map;
               }
             } else if (horaWho === 2) {
               if (migi.classList.contains("ton")) {
-                tenM -= pay[0];
-                tenS -= pay[1];
-                tenH -= pay[1];
+                tenM += pay[0];
+                tenS += pay[1];
+                tenH += pay[1];
                 tenU += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 uemai.classList.add("blue");
-                migimai.textContent = "+" + (pay[0] * -1);
-                sitamai.textContent = "+" + (pay[1] * -1);
-                hidarimai.textContent = "+" + (pay[1] * -1);
+                migimai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[1];
                 uemai.textContent = map;
               } else if (sita.classList.contains("ton")) {
-                tenM -= pay[1];
-                tenS -= pay[0];
-                tenH -= pay[1];
+                tenM += pay[1];
+                tenS += pay[0];
+                tenH += pay[1];
                 tenU += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 uemai.classList.add("blue");
-                migimai.textContent = "+" + (pay[1] * -1);
-                sitamai.textContent = "+" + (pay[0] * -1);
-                hidarimai.textContent = "+" + (pay[1] * -1);
+                migimai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[1];
                 uemai.textContent = map;
               } else if (hidari.classList.contains("ton")) {
-                tenM -= pay[1];
-                tenS -= pay[1];
-                tenH -= pay[0];
+                tenM += pay[1];
+                tenS += pay[1];
+                tenH += pay[0];
                 tenU += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 hidarimai.classList.add("red");
                 uemai.classList.add("blue");
-                migimai.textContent = "+" + (pay[1] * -1);
-                sitamai.textContent = "+" + (pay[1] * -1);
-                hidarimai.textContent = "+" + (pay[0] * -1);
+                migimai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[0];
                 uemai.textContent = map;
               }
             } else if (horaWho === 3) {
               if (migi.classList.contains("ton")) {
-                tenM -= pay[0];
-                tenH -= pay[1];
-                tenU -= pay[1];
+                tenM += pay[0];
+                tenH += pay[1];
+                tenU += pay[1];
                 tenS += map;
                 migimai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("red");
                 sitamai.classList.add("blue");
-                migimai.textContent = "+" + (pay[0] * -1);
-                hidarimai.textContent = "+" + (pay[1] * -1);
-                uemai.textContent = "+" + (pay[1] * -1);
+                migimai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[1];
+                uemai.textContent = "+" + pay[1];
                 sitamai.textContent = map;
               } else if (hidari.classList.contains("ton")) {
-                tenM -= pay[1];
-                tenH -= pay[0];
-                tenU -= pay[1];
+                tenM += pay[1];
+                tenH += pay[0];
+                tenU += pay[1];
                 tenS += map;
                 migimai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("red");
                 sitamai.classList.add("blue");
-                migimai.textContent = "+" + (pay[1] * -1);
-                hidarimai.textContent = "+" + (pay[0] * -1);
-                uemai.textContent = "+" + (pay[1] * -1);
+                migimai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[0];
+                uemai.textContent = "+" + pay[1];
                 sitamai.textContent = map;
               } else if (ue.classList.contains("ton")) {
-                tenM -= pay[1];
-                tenH -= pay[1];
-                tenU -= pay[0];
+                tenM += pay[1];
+                tenH += pay[1];
+                tenU += pay[0];
                 tenS += map;
                 migimai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("red");
                 sitamai.classList.add("blue");
-                migimai.textContent = "+" + (pay[1] * -1);
-                hidarimai.textContent = "+" + (pay[1] * -1);
-                uemai.textContent = "+" + (pay[0] * -1);
+                migimai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[1];
+                uemai.textContent = "+" + pay[0];
                 sitamai.textContent = map;
               }
             } else if (horaWho === 4) {
               if (migi.classList.contains("ton")) {
-                tenM -= pay[0];
-                tenS -= pay[1];
-                tenU -= pay[1];
+                tenM += pay[0];
+                tenS += pay[1];
+                tenU += pay[1];
                 tenH += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("blue");
-                migimai.textContent = "+" + (pay[0] * -1);
-                sitamai.textContent = "+" + (pay[1] * -1);
-                uemai.textContent = "+" + (pay[1] * -1);
+                migimai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[1];
+                uemai.textContent = "+" + pay[1];
                 hidarimai.textContent = map;
               } else if (sita.classList.contains("ton")) {
-                tenM -= pay[1];
-                tenS -= pay[0];
-                tenU -= pay[1];
+                tenM += pay[1];
+                tenS += pay[0];
+                tenU += pay[1];
                 tenH += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("blue");
-                migimai.textContent = "+" + (pay[1] * -1);
-                sitamai.textContent = "+" + (pay[0] * -1);
-                uemai.textContent = "+" + (pay[1] * -1);
+                migimai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[0];
+                uemai.textContent = "+" + pay[1];
                 hidarimai.textContent = map;
               } else if (ue.classList.contains("ton")) {
-                tenM -= pay[1];
-                tenS -= pay[1];
-                tenU -= pay[0];
+                tenM += pay[1];
+                tenS += pay[1];
+                tenU += pay[0];
                 tenH += map;
                 migimai.classList.add("red");
                 sitamai.classList.add("red");
                 uemai.classList.add("red");
                 hidarimai.classList.add("blue");
-                migimai.textContent = "+" + (pay[1] * -1);
-                sitamai.textContent = "+" + (pay[1] * -1);
-                uemai.textContent = "+" + (pay[0] * -1);
+                migimai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[1];
+                uemai.textContent = "+" + pay[0];
                 hidarimai.textContent = map;
               }
             }
@@ -3635,10 +3854,11 @@
           saiareaB = 1;
           me1.classList.remove(...saiclasses);
           me2.classList.remove(...saiclasses);
-          rihon = 0;
-          rikyo = 0;
-          kyotakuRm.textContent = "×" + rikyo;
           if (select1.value !== "21") {
+            rihon = 0;
+            Object.keys(rihoByPlayer).forEach((key) => rihoByPlayer[key] = 0);
+            rikyo = 0;
+            kyotakuRm.textContent = "×" + rikyo;
             if (oya === 1) {
               honba += 1;
               kyotakuHm.textContent = "×" + honba;
@@ -3661,7 +3881,7 @@
               }
             }
           }
-          if ((yonsan === 4 ? (tenM < 0 || tenU < 0 || tenH < 0 || tenS < 0) : (tenM < 0 || tenH < 0 || tenS < 0)) && sw3.classList.contains("on")) {
+          if ((yonsan === 4 ? (tenM <= 0 || tenU <= 0 || tenH <= 0 || tenS <= 0) : (tenM <= 0 || tenH <= 0 || tenS <= 0)) && sw3.classList.contains("on")) {
             syukyoku();
           }
           oya = 0;
@@ -3738,117 +3958,80 @@
         }
       }
       function keisanT() {
-        map = 0
-        pay = []
-        han = Number(select1.value)
+        if (tokutentopC.classList.contains("toggleT")) return;
+        map = 0;
+        pay = [];
+        han = Number(select1.value);
         if (tokutentopM.classList.contains("toggleT")) {
           husuM = select2.value;
-          if (husuM === "40以上") husu = 40
-          else if (husuM === "70以上") husu = 70
-          else husu = Number(husuM)
+          if (husuM === "40以上") husu = 40;
+          else if (husuM === "70以上") husu = 70;
+          else husu = Number(husuM);
         } else if (tokutentopH.classList.contains("toggleT")) {
           husu = 20;
-          if (hora === 1) {
-            husu += 2;
-          } else if (hora === 0 && huroor === 0) {
-            husu += 10;
-          }
-          ymp = Number(select11.value);
-          yap = Number(select12.value);
-          ymk = Number(select13.value);
-          yak = Number(select14.value);
-          tmp = Number(select15.value);
-          tap = Number(select16.value);
-          tmk = Number(select17.value);
-          tak = Number(select18.value);
-          husu += (ymp * 4) + (yap * 8) + (ymk * 16) + (yak * 32) + (tmp * 2) + (tap * 4) + (tmk * 8) + (tak * 16);
+          if (hora === 1) husu += 2;
+          else if (hora === 0 && huroor === 0) husu += 10;
+          ymp = Number(select11.value); yap = Number(select12.value);
+          ymk = Number(select13.value); yak = Number(select14.value);
+          tmp = Number(select15.value); tap = Number(select16.value);
+          tmk = Number(select17.value); tak = Number(select18.value);
+          husu += (ymp*4)+(yap*8)+(ymk*16)+(yak*32)+(tmp*2)+(tap*4)+(tmk*8)+(tak*16);
           atm = Number(select19.value);
-          if (atm === 2) {
-            husu += 2;
-          } else if (atm === 3) {
-            husu += 4;
-          }
+          if (atm === 2) husu += 2;
+          else if (atm === 3) husu += 4;
           mt = Number(select20.value);
-          if (mt === 2 || mt === 3 || mt === 5) {
-            husu += 2;
-          }
+          if (mt === 2 || mt === 3 || mt === 5) husu += 2;
           if (husu < 30) husu = 30;
           husu = Math.ceil(husu / 10) * 10;
           tks = select10.value;
-          if (tks === "平和ツモ") {
-            husu = 20;
-          } else if (tks === "七対子") {
-            husu = 25;
-          }
+          if (tks === "平和ツモ") husu = 20;
+          else if (tks === "七対子") husu = 25;
+        }
+        if (han === 21) {
+          const penalty = oya === 1 ? 12000 : 8000;
+          map = -penalty;
+          pay = [penalty];
+          tensuH.textContent = map;
+          huLk.textContent = "0符";
+          return;
         }
         if (han >= 5) {
           switch(han) {
-            case 5: base = 2000; break
-            case 6: case 7: base = 3000; break
-            case 8: case 9: case 10: base = 4000; break
-            case 11: case 12: base = 6000; break
-            case 13: base = 8000; break
-            case 14: base = 16000; break
-            case 15: base = 24000; break
-            case 16: base = 32000; break
-            case 17: base = 40000; break
-            case 18: base = 48000; break
-            case 21: base = -2000; break
-            default: base = 8000;
+            case 5: base=2000; break;
+            case 6:
+            case 7: base=3000; break;
+            case 8:
+            case 9:
+            case 10: base=4000; break;
+            case 11:
+            case 12: base=6000; break;
+            case 13: base=8000; break;
+            case 14: base=16000; break;
+            case 15: base=24000; break;
+            case 16: base=32000; break;
+            case 17: base=40000; break;
+            case 18: base=48000; break;
+            default: base=8000;
           }
         } else {
-          base = husu * (2 ** (han + 2))
-          if (base > 2000) base = 2000
-          if (sw2.classList.contains("on") && han <= 4 && base >= 1920) base = 2000
+          base = husu * (2 ** (han + 2));
+          if (base > 2000) base = 2000;
+          if (sw2.classList.contains("on") && han <= 4 && base >= 1920) base = 2000;
         }
-        const ronMap = Math.ceil(base * (oya === 1 ? 6 : 4) / 100) * 100
         if (hora === 0) {
-          map = ronMap
-          pay = [-map]
+          map = Math.ceil(base * (oya === 1 ? 6 : 4) / 100) * 100;
+          pay = [map];
         } else {
-          if (yonsan === 4) {
-            if (oya === 1) {
-              const p = Math.ceil(base * 2 / 100) * 100
-              pay = [-p, -p, -p]
-              map = p * 3
-            } else {
-              const pOya = Math.ceil(base * 2 / 100) * 100
-              const pKo = Math.ceil(base * 1 / 100) * 100
-              pay = [-pOya, -pKo, -pKo]
-              map = pOya + pKo * 2
-            }
-          } else {
-            const pOya4 = Math.ceil(base * 2 / 100) * 100
-            const pKo4 = Math.ceil(base * 1 / 100) * 100
-            if (sw1.classList.contains("on")) {
-              if (oya === 1) {
-                pay = [-pOya4, -pOya4]
-                map = pOya4 * 2
-              } else {
-                pay = [-pOya4, -pKo4]
-                map = pOya4 + pKo4
-              }
-            } else {
-              if (oya === 1) {
-                const p = Math.ceil((ronMap / 2) / 100) * 100
-                pay = [-p, -p]
-                map = p * 2
-              } else {
-                const pHigh = Math.ceil((ronMap / 2) / 100) * 100
-                const pLow = ronMap - pHigh
-                pay = [-pHigh, -pLow]
-                map = ronMap
-              }
-            }
-          }
+          const result = tsumoPaymentsFromBase(base);
+          pay = result.pay;
+          map = result.total;
         }
-        pay = pay.map(v => -v);
         tensuH.textContent = map;
         huLk.textContent = husu + "符";
       }
       select1.addEventListener("change", () => {
         sentaku();
-        if (han < 5) {
+        if (Number(select1.value) < 5) {
           notkotei.classList.remove("off");
         }
         keisanT();
@@ -3991,7 +4174,7 @@
         rikyo = Number(kyotakuRhen.value);
         kyotakuRm.textContent = "×" + rikyo;
         if (yonsan === 4) {
-          Number(tenU = uehen.value);
+          tenU = Number(uehen.value);
         }
         update();
         hensyuG.classList.add("off");
@@ -4016,11 +4199,11 @@
       });
       syokiten.addEventListener("change", () => {
         motiten = Number(syokiten.value);
-        tenM = motiten;
-        tenU = motiten;
-        tenH = motiten;
-        tenS = motiten;
         if (kaisi === 0) {
+          tenM = motiten;
+          tenU = motiten;
+          tenH = motiten;
+          tenS = motiten;
           update();
         }
         savedata();
@@ -4071,6 +4254,7 @@
           rikyo += rihon;
           kyotakuRm.textContent = "×" + rikyo;
           rihon = 0;
+          Object.keys(rihoByPlayer).forEach((key) => rihoByPlayer[key] = 0);
         }
       });
       huturyu.addEventListener("click", () => {
@@ -4152,12 +4336,25 @@
           });
           update();
         }
+        if ((yonsan === 4 ? (tenM <= 0 || tenU <= 0 || tenH <= 0 || tenS <= 0) : (tenM <= 0 || tenH <= 0 || tenS <= 0)) && sw3.classList.contains("on")) {
+          syukyoku();
+          return;
+        }
+        const drawFinalRound = (yonsan <= kyoku && nansyu === 1) || (yonsan <= kyoku / 2 && nansyu === 2);
+        const drawTargetReached = yonsan === 4
+          ? (tenM >= agariten || tenU >= agariten || tenS >= agariten || tenH >= agariten)
+          : (tenM >= agariten || tenS >= agariten || tenH >= agariten);
+        if (drawFinalRound && drawTargetReached) {
+          syukyoku();
+          return;
+        }
         if ((migi.classList.contains("ton") && tenpaiM.classList.contains("on")) || (ue.classList.contains("ton") && tenpaiU.classList.contains("on")) || (hidari.classList.contains("ton") && tenpaiH.classList.contains("on")) || (sita.classList.contains("ton") && tenpaiS.classList.contains("on"))) {
           honba += 1;
           kyotakuHm.textContent = "×" + honba;
           rikyo += rihon;
           kyotakuRm.textContent = "×" + rikyo;
           rihon = 0;
+          Object.keys(rihoByPlayer).forEach((key) => rihoByPlayer[key] = 0);
         } else {
           if (((yonsan <= kyoku && nansyu === 1) || (yonsan <= kyoku / 2 && nansyu === 2)) && (yonsan === 4 ? (tenM >= agariten || tenU >= agariten || tenS >= agariten || tenH >= agariten) : (tenM >= agariten || tenS >= agariten || tenH >= agariten))) {
             syukyoku();
@@ -4173,6 +4370,7 @@
               nextH(ue);
               nextH(sita);
               nextH(hidari);
+              start += 1;
               if (start === 5) start = 1;
             } else {
               honba = 0;
@@ -4185,6 +4383,7 @@
               nextH(ue);
               nextH(sita);
               nextH(hidari);
+              start += 1;
               if (start === 5) start = 1;
             }
           }
