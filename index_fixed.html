@@ -3828,10 +3828,11 @@
           saiareaB = 1;
           me1.classList.remove(...saiclasses);
           me2.classList.remove(...saiclasses);
-          rihon = 0;
-          rikyo = 0;
-          kyotakuRm.textContent = "×" + rikyo;
           if (select1.value !== "21") {
+            rihon = 0;
+            Object.keys(rihoByPlayer).forEach((key) => rihoByPlayer[key] = 0);
+            rikyo = 0;
+            kyotakuRm.textContent = "×" + rikyo;
             if (oya === 1) {
               honba += 1;
               kyotakuHm.textContent = "×" + honba;
