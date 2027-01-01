@@ -2354,7 +2354,7 @@
       function tsumoPaymentsFromTotal(total) {
         const value = Number(total);
         if (!Number.isFinite(value) || value <= 0 || value % 100 !== 0) return null;
-        for (let b = 1; b <= 2000; b += 1) {
+        for (let b = 1; b <= 8000; b += 1) {
           const r = tsumoPaymentsFromBase(b);
           if (r.total === value) return r;
         }
