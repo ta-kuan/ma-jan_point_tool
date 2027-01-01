@@ -2885,7 +2885,8 @@
       function tokutenGriset () {
         select1.value = "0";
         select2.value = "符";
-        tensun.value = "0";
+        tensun.value = "";
+        manualInputValid = false;
         select10.value = "なし";
         select11.value = "0";
         select12.value = "0";
@@ -3023,6 +3024,7 @@
           tenS -= 1000;
         }
         rihon += 1;
+        rihoByPlayer[whori] += 1;
         rikaku.classList.add("off");
         update();
       });
@@ -3044,7 +3046,8 @@
           riboS.classList.remove("off");
           tenS -= 2000;
         }
-        rihon += 1;
+        rihon += 2;
+        rihoByPlayer[whori] += 2;
         rikaku.classList.add("off");
         update();
       });
@@ -3053,9 +3056,7 @@
         tokutenGriset();
         tokuten.classList.remove("off");
         tokutentop.classList.remove("off");
-        if (migi.classList.contains("ton")) {
-          oya = 1;
-        }
+        oya = migi.classList.contains("ton") ? 1 : 0;
         horaWho = 1;
         keisanT();
       });
@@ -3064,9 +3065,7 @@
         tokutenGriset();
         tokuten.classList.remove("off");
         tokutentop.classList.remove("off");
-        if (ue.classList.contains("ton")) {
-          oya = 1;
-        }
+        oya = ue.classList.contains("ton") ? 1 : 0;
         horaWho = 2;
         keisanT();
       });
@@ -3075,9 +3074,7 @@
         tokutenGriset();
         tokuten.classList.remove("off");
         tokutentop.classList.remove("off");
-        if (sita.classList.contains("ton")) {
-          oya = 1;
-        }
+        oya = sita.classList.contains("ton") ? 1 : 0;
         horaWho = 3;
         keisanT();
       });
@@ -3086,9 +3083,7 @@
         tokutenGriset();
         tokuten.classList.remove("off");
         tokutentop.classList.remove("off");
-        if (hidari.classList.contains("ton")) {
-          oya = 1;
-        }
+        oya = hidari.classList.contains("ton") ? 1 : 0;
         horaWho = 4;
         keisanT();
       });
