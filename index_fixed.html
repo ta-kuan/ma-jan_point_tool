@@ -1,0 +1,4224 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      @font-face {
+        font-family: "yujiboku";
+        src: url("YujiBoku-Regular.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+      input {
+        border: none;
+      }
+      body {
+        background-color: rgb(70,150,90);
+        font-family: yujiboku, sans-serif;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+        overflow: hidden;
+        height: 100vh;
+        width: 100vw;
+        margin: 0;
+      }
+      *::after {
+        font-family: yujiboku, sans-serif;
+      }
+      .number_player {
+        position: relative;
+        border: none;
+        padding: 1vh 10vw;
+        width: 80vw;
+        display: block;
+      }
+      .yonmaton {
+        position: relative;
+        border: thick double;
+        border-color: rgb(0,0,0);
+        margin: 3vh 0;
+        background-color: rgb(250,250,160);
+        width: 80vw;
+        height: 15vh;
+      }
+      .yonmaton::after {
+        position: absolute;
+        content: "四麻東風";
+        color: rgb(0,0,0);
+        font-size: 10vh;
+        white-space: nowrap;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -52%);
+        line-height: 1;
+      }
+      .yonmahan {
+        position: relative;
+        border: thick double;
+        margin: 3vh 0;
+        border-color: rgb(0,0,0);
+        background-color: rgb(250,250,160);
+        width: 80vw;
+        height: 15vh;
+      }
+      .yonmahan::after {
+        position: absolute;
+        content: "四麻半荘";
+        color: rgb(0,0,0);
+        font-size: 10vh;
+        white-space: nowrap;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -52%);
+      }
+      .sanmaton {
+        position: relative;
+        border: thick double #32a1ce;
+        margin: 3vh 0;
+        border-color: rgb(0,0,0);
+        background-color: rgb(250,250,160);
+        width: 80vw;
+        height: 15vh;
+      }
+      .sanmaton::after {
+        position: absolute;
+        content: "三麻東風";
+        color: rgb(0,0,0);
+        font-size: 10vh;
+        white-space: nowrap;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -52%);
+      }
+      .sanmahan {
+        position: relative;
+        border: thick double #32a1ce;
+        margin: 3vh 0;
+        border-color: rgb(0,0,0);
+        background-color: rgb(250,250,160);
+        width: 80vw;
+        height: 15vh;
+      }
+      .sanmahan::after {
+        position: absolute;
+        content: "三麻半荘";
+        color: rgb(0,0,0);
+        font-size: 10vh;
+        white-space: nowrap;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -52%);
+      }
+      
+      
+      .center {
+        position: absolute;
+        background-color: rgb(120,120,120);
+        width: 50vw;
+        height: 50vw;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 3vw;
+      }
+      .sita {
+        background-color: rgb(100,100,100);
+        color: rgb(255,255,255);
+        width: 10vw;
+        height: 10vw;
+        border-radius: 0 0 0 3vw;
+        left: 0;
+        bottom: 0;
+        font-size: 7vw;
+        position: absolute;
+      }
+      .sita::after {
+        content: "";
+        transform: rotate(0deg);
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -54%);
+      }
+      .sita.ton {
+        background-color: rgb(255,150,150);
+        color: rgb(0,0,0);
+      }
+      .sita.ton::after {
+        content: "東"
+      }
+      .sita.nan::after {
+        content: "南"
+      }
+      .sita.sya::after {
+        content: "西"
+      }
+      .sita.pei::after {
+        content: "北"
+      }
+      .migi {
+        background-color: rgb(100,100,100);
+        color: rgb(255,255,255);
+        width: 10vw;
+        height: 10vw;
+        border-radius: 0 0 3vw 0;
+        right: 0;
+        bottom: 0;
+        font-size: 7vw;
+        position: absolute;
+      }
+      .migi::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-54%, -50%) rotate(-90deg);
+      }
+      .migi.ton {
+        background-color: rgb(255,150,150);
+        color: rgb(0,0,0);
+      }
+      .migi.ton::after {
+        content: "東"
+      }
+      .migi.nan::after {
+        content: "南"
+      }
+      .migi.sya::after {
+        content: "西"
+      }
+      .migi.pei::after {
+        content: "北"
+      }
+      .ue {
+        background-color: rgb(100,100,100);
+        color: rgb(255,255,255);
+        width: 10vw;
+        height: 10vw;
+        border-radius: 0 3vw 0 0;
+        right: 0;
+        top: 0;
+        font-size: 7vw;
+        position: absolute;
+      }
+      .ue::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -46%) rotate(180deg);
+      }
+      .ue.ton {
+        background-color: rgb(255,150,150);
+        color: rgb(0,0,0);
+      }
+      .ue.ton::after {
+        content: "東"
+      }
+      .ue.nan::after {
+        content: "南"
+      }
+      .ue.sya::after {
+        content: "西"
+      }
+      .ue.pei::after {
+        content: "北"
+      }
+      .hidari {
+        background-color: rgb(100,100,100);
+        color: rgb(255,255,255);
+        width: 10vw;
+        height: 10vw;
+        border-radius: 3vw 0 0 0;
+        left: 0;
+        top: 0;
+        font-size: 7vw;
+        position: absolute;
+      }
+      .hidari::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-46%, -50%) rotate(90deg);
+      }
+      .hidari.ton {
+        background-color: rgb(255,150,150);
+        color: rgb(0,0,0);
+      }
+      .hidari.ton::after {
+        content: "東"
+      }
+      .hidari.nan::after {
+        content: "南"
+      }
+      .hidari.sya::after {
+        content: "西"
+      }
+      .hidari.pei::after {
+        content: "北"
+      }
+      .saiarea {
+        position: absolute;
+        width: 30vw;
+        height: 30vw;
+        left: 10vw;
+        top: 10vw;
+        background-color: rgb(100,100,100);
+        transform: rotate(180deg);
+      }
+      .saiarea.syuu::after {
+        content: "終局";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%) rotate(180deg);
+        color: rgb(255,255,255);
+        font-size: 12vw;
+        white-space: nowrap;
+      }
+      .sai1 {
+        position: absolute;
+        width: 10vw;
+        height: 10vw;
+        background-color: rgb(255,255,255);
+        border-radius: 30%;
+        left: 3vw;
+        top: 10vw;
+      }
+      .me1,
+      .me2 {
+        position: absolute;
+        width: 2vw;
+        height: 2vw;
+        background-color: rgb(0,0,0);
+        border-radius: 100%;
+        display: none;
+        
+      }
+      .me1::after,
+      .me2::after {
+        position: absolute;
+        width: 2vw;
+        height: 2vw;
+        background-color: rgb(0,0,0);
+        border-radius: 100%;
+        display: block;
+      }
+      .me1::before,
+      .me2::before {
+        position: absolute;
+        width: 2vw;
+        height: 2vw;
+        background-color: rgb(0,0,0);
+        border-radius: 100%;
+        display: block;
+      }
+      .me1.one{
+        background-color: rgb(255,0,0);
+        top: 4vw;
+        left: 4vw;
+        display: block;
+      }
+      .me1.two {
+        top: 2vw;
+        left: 5.5vw;
+        display: block;
+      }
+      .me1.two::after {
+        content: "";
+        position: absolute;
+        left: -3vw;
+        top: 4vw;
+      }
+      .me1.three {
+        top: 4vw;
+        left: 3.7vw;
+        display: block;
+      }
+      .me1.three::before {
+        content: "";
+        position: absolute;
+        left: 2.5vw;
+        top: -2.5vw;
+      }
+      .me1.three::after {
+        content: "";
+        position: absolute;
+        left: -2.5vw;
+        top: 2.5vw;
+      }
+      .me1.four {
+        top: 1.9vw;
+        left: 1.8vw;
+        box-shadow: 4.5vw 0 rgb(0,0,0);
+        display: block;
+      }
+      .me1.four::after {
+        content: "";
+        position: absolute;
+        top: 4vw;
+        box-shadow: 4.5vw 0 rgb(0,0,0);
+      }
+      .me1.five {
+        top: 1.6vw;
+        left: 1.6vw;
+        box-shadow: 4.7vw 0 rgb(0,0,0);
+        display: block;
+      }
+      .me1.five::after {
+        content: "";
+        position: absolute;
+        top: 4.5vw;
+        box-shadow: 4.7vw 0 rgb(0,0,0);
+      }
+      .me1.five::before {
+        content: "";
+        position: absolute;
+        top: 2.25vw;
+        left: 2.4vw;
+      }
+      .me1.six {
+        top: 1.4vw;
+        left: 1.6vw;
+        box-shadow: 4.7vw 0 rgb(0,0,0);
+        display: block;
+      }
+      .me1.six::after {
+        content: "";
+        position: absolute;
+        top: 5.3vw;
+        box-shadow: 4.7vw 0 rgb(0,0,0);
+      }
+      .me1.six::before {
+        content: "";
+        position: absolute;
+        top: 2.65vw;
+        box-shadow: 4.7vw 0 rgb(0,0,0);
+      }
+      .sai2 {
+        position: absolute;
+        width: 10vw;
+        height: 10vw;
+        background-color: rgb(255,255,255);
+        border-radius: 30%;
+        right: 3vw;
+        top: 10vw;
+      }
+      .me2.one{
+        background-color: rgb(255,0,0);
+        top: 4vw;
+        left: 4vw;
+        display: block;
+      }
+      .me2.two {
+        top: 2vw;
+        left: 5.5vw;
+        display: block;
+      }
+      .me2.two::after {
+        content: "";
+        position: absolute;
+        left: -3vw;
+        top: 4vw;
+      }
+      .me2.three {
+        top: 4vw;
+        left: 3.7vw;
+        display: block;
+      }
+      .me2.three::before {
+        content: "";
+        position: absolute;
+        left: 2.5vw;
+        top: -2.5vw;
+      }
+      .me2.three::after {
+        content: "";
+        position: absolute;
+        left: -2.5vw;
+        top: 2.5vw;
+      }
+      .me2.four {
+        top: 1.9vw;
+        left: 1.8vw;
+        box-shadow: 4.5vw 0 rgb(0,0,0);
+        display: block;
+      }
+      .me2.four::after {
+        content: "";
+        position: absolute;
+        top: 4vw;
+        box-shadow: 4.5vw 0 rgb(0,0,0);
+      }
+      .me2.five {
+        top: 1.6vw;
+        left: 1.6vw;
+        box-shadow: 4.7vw 0 rgb(0,0,0);
+        display: block;
+      }
+      .me2.five::after {
+        content: "";
+        position: absolute;
+        top: 4.5vw;
+        box-shadow: 4.7vw 0 rgb(0,0,0);
+      }
+      .me2.five::before {
+        content: "";
+        position: absolute;
+        top: 2.25vw;
+        left: 2.4vw;
+      }
+      .me2.six {
+        top: 1.4vw;
+        left: 1.6vw;
+        box-shadow: 4.7vw 0 rgb(0,0,0);
+        display: block;
+      }
+      .me2.six::after {
+        content: "";
+        position: absolute;
+        top: 5.3vw;
+        box-shadow: 4.7vw 0 rgb(0,0,0);
+      }
+      .me2.six::before {
+        content: "";
+        position: absolute;
+        top: 2.65vw;
+        box-shadow: 4.7vw 0 rgb(0,0,0);
+      }
+      .centermu {
+        position: absolute;
+        white-space: nowrap;
+        font-size: 7vw;
+        color: rgb(255,255,255);
+        left: 50%;
+        transform: translateX(-50%);
+        top: 14vw;
+      }
+      .centerms {
+        position: absolute;
+        white-space: nowrap;
+        font-size: 7vw;
+        color: rgb(255,255,255);
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 14vw;
+      }
+      .karioya {
+        position: absolute;
+        border: thick double;
+        border-color: rgb(255,50,50);
+        background-color: rgb(255,180,180);
+        width: 36vw;
+        height: 8vh;
+        left: 50%;
+        top: 125%;
+        transform: translate(-50%, -50%);
+      }
+      .karioya::after {
+        content: "仮親";
+        color: rgb(0,0,0);
+        position: absolute;
+        font-size: 7vh;
+        white-space: nowrap;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -53%);
+      }
+      .start {
+        position: absolute;
+        border: thick double;
+        border-color: rgb(255,255,0);
+        background-color: rgb(240,240,150);
+        width: 40vw;
+        height: 17vw;
+        left: 5vw;
+        top: 53vw;
+        transform: translate(-50%, -50%);
+      }
+      .start::after {
+        content: "開局";
+        color: rgb(0,0,0);
+        position: absolute;
+        font-size: 13vw;
+        white-space: nowrap;
+        left: 50%;
+        top: 45%;
+        transform: translate(-50%, -50%);
+      }
+      .start.migiS {
+        transform: rotate(-90deg);
+        left: 83%;
+        top: 35%;
+      }
+      .start.ueS {
+        transform: rotate(180deg);
+        top: -40%
+      }
+      .start.hidariS {
+        transform: rotate(90deg);
+        left: -63%;
+        top: 35%;
+      }
+      .start.sitaS {
+        transform: rotate(0deg);
+      }
+      .riM,
+      .riU,
+      .riH,
+      .riS {
+        position: absolute;
+        border: thick double;
+        border-color: rgb(255,80,50);
+        background-color: rgb(255,180,100);
+        width: 20vw;
+        height: 6vh;
+        left: 50%;
+        top: 50%;
+      }
+      .riM::after,
+      .riU::after,
+      .riH::after,
+      .riS::after {
+        content: "立直";
+        color: rgb(0,0,0);
+        position: absolute;
+        font-size: 200%;
+        white-space: nowrap;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-52%);
+      }
+      .riH {
+        transform: translate(calc(-50% + -40vw),calc(-50% + -11vw)) rotate(90deg);
+      }
+      .riU {
+        transform: translate(calc(-50% + 11vw),calc(-50% + -40vw)) rotate(180deg);
+      }
+      .riM {
+        transform: translate(calc(-50% + 40vw),calc(-50% + 11vw)) rotate(-90deg);
+      }
+      .riS {
+        transform: translate(calc(-50% + -11vw),calc(-50% + 40vw));
+      }
+      .hoM,
+      .hoU,
+      .hoH,
+      .hoS {
+        position: absolute;
+        border: thick double;
+        border-color: rgb(255,50,50);
+        background-color: rgb(255,180,180);
+        width: 20vw;
+        height: 6vh;
+        left: 50%;
+        top: 50%;
+      }
+      .hoM::after,
+      .hoU::after,
+      .hoH::after,
+      .hoS::after {
+        content: "和了";
+        color: rgb(0,0,0);
+        position: absolute;
+        font-size: 200%;
+        white-space: nowrap;
+        left: 50%;
+        top: 50%;
+        transform: translate(-48%,-52%);
+      }
+      .hoH {
+        transform: translate(calc(-50% + -40vw),calc(-50% + 13vw)) rotate(90deg);
+      }
+      .hoU {
+        transform: translate(calc(-50% + -13vw),calc(-50% + -40vw)) rotate(180deg);
+      }
+      .hoM {
+        transform: translate(calc(-50% + 40vw),calc(-50% + -13vw)) rotate(-90deg);
+      }
+      .hoS {
+        transform: translate(calc(-50% + 13vw),calc(-50% + 40vw));
+      }
+      .riboM,
+      .riboU,
+      .riboH,
+      .riboS {
+        position: absolute;
+        background-color: rgb(255,255,255);
+        width: 45vw;
+        height: 2vh;
+        border-radius: 3px;
+        left: 50%;
+        top: 50%;
+      }
+      .riboM::after,
+      .riboU::after,
+      .riboH::after,
+      .riboS::after {
+        content: "";
+        position: absolute;
+        background-color: rgb(255,0,0);
+        width: 2vw;
+        height: 2vw;
+        border-radius: 100%;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+      .riboH {
+        transform: translate(calc(-50% + -29vw),calc(-50%)) rotate(90deg);
+      }
+      .riboU {
+        transform: translate(calc(-50%),calc(-50% + -29vw)) rotate(180deg);
+      }
+      .riboM {
+        transform: translate(calc(-50% + 29vw),calc(-50%)) rotate(-90deg);
+      }
+      .riboS {
+        transform: translate(calc(-50%),calc(-50% + 29vw));
+      }
+      .sitaten {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,calc(-50% + 20vw));
+        width: 30vw;
+        height: 10vW;
+        color: rgb(255,200,0);
+        font-size: 8vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        line-height: 1;
+        font-family: sans-serif;
+      }
+      .migiten {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(calc(-50% + 20vw),-50%) rotate(-90deg);
+        width: 30vw;
+        height: 10vW;
+        color: rgb(255,200,0);
+        font-size: 8vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        line-height: 1;
+        font-family: sans-serif;
+      }
+      .ueten {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,calc(-50% + -20vw)) rotate(180deg);
+        width: 30vw;
+        height: 10vW;
+        color: rgb(255,200,0);
+        font-size: 8vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        line-height: 1;
+        font-family: sans-serif;
+      }
+      .hidariten {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(calc(-50% + -20vw),-50%) rotate(90deg);
+        width: 30vw;
+        height: 10vW;
+        color: rgb(255,200,0);
+        font-size: 8vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        line-height: 1;
+        font-family: sans-serif;
+      }
+      .tokuten {
+        position: absolute;
+        width: 100vw;
+        height: 90vw;
+        background-color: rgb(240,240,240);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        overflow: scroll;
+      }
+      .kettei {
+        position: sticky;
+        transform: translate(55vw,10vw);
+        bottom: 15vw;
+        width: 17vw;
+        height: 10vw;
+        border-radius: 3vw;
+        border: none;
+        background-color: rgb(120,255,120);
+      }
+      .kettei::after {
+        content: "OK";
+        white-space: nowrap;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+      .naiyou1s {
+        position: absolute;
+        white-space: nowrap;
+        left: 13vw;
+        top: 20vw;
+      }
+      .naiyou1 {
+        position: absolute;
+        white-space: nowrap;
+        left: 31vw;
+        top: 20vw;
+        font-family: sans-serif;
+      }
+      .naiyou2s {
+        position: absolute;
+        white-space: nowrap;
+        left: 13vw;
+        top: 30vw;
+      }
+      .naiyou2 {
+        position: absolute;
+        white-space: nowrap;
+        left: 31vw;
+        top: 30vw;
+        font-family: sans-serif;
+      }
+      .kyanseru {
+        position: absolute;
+        left: 3vw;
+        bottom: 3vw;
+        width: 25vw;
+        height: 10vw;
+        border-radius: 3vw;
+        border: none;
+        background-color: rgb(190,190,190);
+      }
+      .kyanseru::after {
+        content: "キャンセル";
+        color: rgb(0,0,0);
+        white-space: nowrap;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+      .hukusu {
+        position: absolute;
+        right: 22vw;
+        bottom: 3vw;
+        width: 18vw;
+        height: 10vw;
+        border-radius: 3vw;
+        border: none;
+        background-color: rgb(255,190,170);
+      }
+      .hukusu::after {
+        content: "複数ロン";
+        color: rgb(0,0,0);
+        white-space: nowrap;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+      .kakutei {
+        position: absolute;
+        right: 3vw;
+        bottom: 3vw;
+        width: 17vw;
+        height: 10vw;
+        border-radius: 3vw;
+        border: none;
+        background-color: rgb(255,120,120);
+      }
+      .kakutei::after {
+        content: "確定";
+        color: rgb(0,0,0);
+        white-space: nowrap;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+      .m1 {
+        position: absolute;
+        left: 3vw;
+        top: 3vw;
+      }
+      .m1::after {
+        content: "内容確認";
+        color: rgb(0,0,0);
+        white-space: nowrap;
+        font-size: 5vw;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+      .tokutenKetteiK {
+        position: absolute;
+        width: 100vw;
+        height: 100vh;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+      .tokutenKettei {
+        position: absolute;
+        width: 70vw;
+        height: 70vw;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        background-color: rgb(255,255,200);
+      }
+      .tokutentop {
+        position: absolute;
+        width: 100vw;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,calc(-50% - 55vw))
+      }
+      .kakusi {
+        position: absolute;
+        background-color: rgb(70,150,90);
+        width: 100vw;
+        height: 11vw;
+      }
+      .tokutentopH {
+        position: absolute;
+        width: calc(100vw/3);
+        height: 10vw;
+        border-radius: 5vw 5vw 0 0;
+        background-color: rgb(200,200,200);
+        left: 0;
+      }
+      .tokutentopH::after {
+        content: "計算";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(90,90,90);
+        font-size: 7vw;
+      }
+      .tokutentopM {
+        position: absolute;
+        width: calc(100vw/3);
+        height: 10vw;
+        border-radius: 5vw 5vw 0 0;
+        background-color: rgb(200,200,200);
+        left: calc(100vw/3);
+      }
+      .tokutentopM::after {
+        content: "翻符";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(90,90,90);
+        font-size: 7vw;
+      }
+      .tokutentopC {
+        position: absolute;
+        width: calc(100vw/3);
+        height: 10vw;
+        border-radius: 5vw 5vw 0 0;
+        background-color: rgb(200,200,200);
+        right: 0;
+      }
+      .tokutentopC::after {
+        content: "入力";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(90,90,90);
+        font-size: 7vw;
+      }
+      .toggleT {
+        background-color: rgb(240,240,240);
+      }
+      .toggleT::after {
+        color: rgb(0,0,0);
+      }
+      #minko,
+      #anko,
+      #minkan,
+      #ankan,
+      #minkot,
+      #ankot,
+      #minkant,
+      #ankant, {
+        width: 10vw;
+        height: 5vw;
+      }
+      .settei {
+        position: absolute;
+        background-color: rgb(210,210,210);
+        width: 8vw;
+        height: 8vw;
+        border: solid 0.5vw;
+        border-color: rgb(50,50,50);
+        bottom: 4vw;
+        left: 4vw;
+      }
+      .bo1 {
+        position: absolute;
+        width: 1.5vw;
+        height: 7vw;
+        background-color: rgb(150,150,150);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+      .bo2 {
+        position: absolute;
+        width: 1.5vw;
+        height: 6.9vw;
+        background-color: rgb(150,150,150);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%) rotate(45deg);
+      }
+      .bo3 {
+        position: absolute;
+        width: 1.5vw;
+        height: 7vw;
+        background-color: rgb(150,150,150);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%) rotate(90deg);
+      }
+      .bo4 {
+        position: absolute;
+        width: 1.5vw;
+        height: 6.9vw;
+        background-color: rgb(150,150,150);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%) rotate(135deg);
+      }
+      .en1 {
+        position: absolute;
+        width: 5vw;
+        height: 5vw;
+        border-radius: 3vw;
+        background-color: rgb(150,150,150);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+      .en2 {
+        position: absolute;
+        width: 2.5vw;
+        height: 2.5vw;
+        border-radius: 3vw;
+        background-color: rgb(210,210,210);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+      .setteiG,
+      .hensyuG {
+        position: absolute;
+        width: 100vw;
+        height: 70vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background-color: rgb(240,240,240);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        font-size: 5vw;
+        z-index: 2;
+      }
+      .setteiK,
+      .hensyuK {
+        position: absolute;
+        width: 100vw;
+        height: 100vh;
+        opacity: 0;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        z-index: 1;
+      }
+      .syokitenL {
+        position: absolute;
+        left: 3vw;
+        top: 5vw;
+        height: 7vw;
+        color: rgb(0,0,0);
+        white-space: nowrap;
+      }
+      .syokiten {
+        position: absolute;
+        width: 50vw;
+        height: 7vw;
+        top: 5vw;
+        left: 40vw;
+        font-size: 5vw;
+        font-family: sans-serif;
+        line-height: 7vw;
+      }
+      .hituyoutenL {
+        position: absolute;
+        left: 3vw;
+        top: 25vw;
+        height: 7vw;
+        color: rgb(0,0,0);
+        white-space: nowrap;
+      }
+      .hituyouten {
+        position: absolute;
+        width: 50vw;
+        height: 7vw;
+        top: 25vw;
+        left: 40vw;
+        font-size: 5vw;
+        font-family: sans-serif;
+        line-height: 7vw;
+      }
+      .tumozonL {
+        position: absolute;
+        left: 3vw;
+        top: 45vw;
+        height: 7vw;
+        color: rgb(0,0,0);
+        white-space: nowrap;
+      }
+      .tumozon {
+        width: 16vw;
+        height: 8vw;
+        background-color: #ccc;
+        border-radius: 1vw;
+        position: absolute;
+        cursor: pointer;
+        transition: background-color 0.4s;
+        top: 45vw;
+        left: 40vw;
+      }
+      .tumozon.on {
+        background-color: rgb(150,190,255);
+      }
+      .tumozonS {
+        width: 6.5vw;
+        height: 6.5vw;
+        background-color: #fff;
+        border-radius: 2vw;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%); 
+        left: 1vw;
+        transition: 0.4s;
+      }
+      .tumozonS.on {
+        left: 8.5vw;
+        transform: rotate(90deg) translate(-50%, 0);
+      }
+      .kiriageL {
+        position: absolute;
+        left: 3vw;
+        top: 65vw;
+        height: 7vw;
+        color: rgb(0,0,0);
+        white-space: nowrap;
+      }
+      .kiriage {
+        width: 16vw;
+        height: 8vw;
+        background-color: #ccc;
+        border-radius: 1vw;
+        position: absolute;
+        cursor: pointer;
+        transition: background-color 0.4s;
+        top: 65vw;
+        left: 40vw;
+      }
+      .kiriage.on {
+        background-color: rgb(150,190,255);
+      }
+      .kiriageS {
+        width: 6.5vw;
+        height: 6.5vw;
+        background-color: #fff;
+        border-radius: 2vw;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%); 
+        left: 1vw;
+        transition: 0.4s;
+      }
+      .kiriageS.on {
+        left: 8.5vw;
+        transform: rotate(90deg) translate(-50%, 0);
+      }
+      .tobiL {
+        position: absolute;
+        left: 3vw;
+        top: 85vw;
+        height: 7vw;
+        color: rgb(0,0,0);
+        white-space: nowrap;
+      }
+      .tobi {
+        width: 16vw;
+        height: 8vw;
+        background-color: #ccc;
+        border-radius: 1vw;
+        position: absolute;
+        cursor: pointer;
+        transition: background-color 0.4s;
+        top: 85vw;
+        left: 40vw;
+      }
+      .tobi.on {
+        background-color: rgb(150,190,255);
+      }
+      .tobiS {
+        width: 6.5vw;
+        height: 6.5vw;
+        background-color: #fff;
+        border-radius: 2vw;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%); 
+        left: 1vw;
+        transition: 0.4s;
+      }
+      .tobiS.on {
+        left: 8.5vw;
+        transform: rotate(90deg) translate(-50%, 0);
+      }
+      .tumozonS::after,
+      .kiriageS::after,
+      .tobiS::after,
+      .tenpaiMS::after,
+      .tenpaiUS::after,
+      .tenpaiHS::after,
+      .tenpaiSS::after {
+        content: "";
+        background-color: rgb(180,180,180);
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(100%,-50%);
+        width: 10%;
+        height: 70%;
+        border-radius: 20%;
+      }
+      .tumozonS::before,
+      .kiriageS::before,
+      .tobiS::before,
+      .tenpaiMS::before,
+      .tenpaiUS::before,
+      .tenpaiSS::before,
+      .tenpaiHS::before {
+        content: "";
+        background-color: rgb(180,180,180);
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-200%,-50%);
+        width: 10%;
+        height: 70%;
+        border-radius: 20%;
+      }
+      .huLk,
+      .tensuH {
+        font-family: sans-serif;
+      }
+      .ryukyoku {
+        position: absolute;
+        background-color: rgb(230,220,240);
+        width: 24vw;
+        height: 12vw;
+        border: solid 0.5vw;
+        border-color: rgb(50,50,50);
+        bottom: 4vw;
+        right: 4vw;
+      }
+      .ryukyoku::after {
+        content: "流局";
+        position: absolute;
+        color: rgb(0,0,0);
+        font-family: yujiboku;
+        font-size: 8vw;
+        white-space:  nowrap;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+      .ryukyokuG {
+        position: absolute;
+        width: 100vw;
+        height: 70vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background-color: rgb(240,240,240);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        font-size: 5vw;
+        z-index: 2;
+      }
+      .ryukyokuK {
+        position: absolute;
+        width: 100vw;
+        height: 100vh;
+        opacity: 0;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        z-index: 1;
+      }
+      .tenpaiM,
+      .tenpaiU,
+      .tenpaiS,
+      .tenpaiH  {
+        width: 16vw;
+        height: 8vw;
+        background-color: #ccc;
+        border-radius: 1vw;
+        position: absolute;
+        cursor: pointer;
+        transition: background-color 0.4s;
+      }
+      .tenpaiM {
+        left: 70vw;
+        top: calc(50% - 4vw);
+        rotate: -90deg;
+      }
+      .tenpaiU {
+        left: calc(50% - 8vw);
+        top: 20vw;
+        rotate: 180deg;
+      }
+      .tenpaiS {
+        left: calc(50% - 8vw);
+        bottom: 20vw;
+      }
+      .tenpaiH {
+        right: 70vw;
+        top: calc(50% - 4vw);
+        rotate: 90deg;
+      }
+      .tenpaiM.on,
+      .tenpaiU.on,
+      .tenpaiS.on,
+      .tenpaiH.on {
+        background-color: rgb(150,190,255);
+      }
+      .tenpaiMS.on,
+      .tenpaiUS.on,
+      .tenpaiSS.on,
+      .tenpaiHS.on {
+        left: 8.5vw;
+        transform: rotate(90deg) translate(-50%, 0);
+      }
+      .tenpaiMS,
+      .tenpaiUS,
+      .tenpaiSS,
+      .tenpaiHS {
+        width: 6.5vw;
+        height: 6.5vw;
+        background-color: #fff;
+        border-radius: 2vw;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%); 
+        left: 1vw;
+        transition: 0.4s;
+      }
+      .huturyu {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        background-color: rgb(230,220,240);
+        width: 80%;
+        height: 20%;
+        border: solid 2vw;
+        border-color: rgb(0,0,0);
+        border-radius: 2vw;
+      }
+      .huturyu::after {
+        content: "荒牌平局";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(0,0,0);
+        font-family: yujiboku;
+        font-size: 12vw;
+        white-space: nowrap;
+      }
+      .huturyukettei {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        background-color: rgb(240,220,240);
+        width: 29%;
+        height: 13%;
+        border: solid 1vw;
+        border-color: rgb(0,0,0);
+        border-radius: 1vw;
+      }
+      .huturyukettei::after {
+        content: "確定";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(0,0,0);
+        font-family: yujiboku;
+        font-size: 9vw;
+        white-space: nowrap;
+      }
+      .totyuryu {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-180%);
+        background-color: rgb(230,220,240);
+        width: 80%;
+        height: 20%;
+        border: solid 2vw;
+        border-radius: 2vw;
+        border-color: rgb(0,0,0);
+      }
+      .totyuryu::after {
+        content: "途中流局";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(0,0,0);
+        font-family: yujiboku;
+        font-size: 12vw;
+        white-space: nowrap;
+      }
+      .nagasimankan {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,80%);
+        background-color: rgb(230,220,240);
+        width: 80%;
+        height: 20%;
+        border: solid 2vw;
+        border-color: rgb(0,0,0);
+        border-radius: 2vw;
+      }
+      .nagasimankan::after {
+        content: "流し満貫";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(0,0,0);
+        font-family: yujiboku;
+        font-size: 12vw;
+        white-space: nowrap;
+      }
+      .migizyun,
+      .uezyun,
+      .hidarizyun,
+      .sitazyun {
+        position: absolute;
+      }
+      .migizyun {
+        top: 50%;
+        transform: translateY(-50%) rotate(-90deg);
+        left: 85vw;
+      }
+      .hidarizyun {
+        top: 50%;
+        transform: translateY(-50%) rotate(90deg);
+        right: 85vw;
+      }
+      .uezyun {
+        left: 50%;
+        transform: translateX(-50%) rotate(180deg);
+        top: 45vw;
+      }
+      .sitazyun {
+        left: 50%;
+        transform: translateX(-50%) rotate(0deg);
+        bottom: 45vw;
+      }
+      .itii::after {
+        content: "一 位";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(255,255,0);
+        font-size: 10vw;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+      .nii::after {
+        content: "二 位";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(230,230,230);
+        font-size: 10vw;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+      .sani::after {
+        content: "三 位";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(255,180,0);
+        font-size: 10vw;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+      .yoni::after {
+        content: "四 位";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(180,180,255);
+        font-size: 10vw;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+      .hensyu {
+        position: absolute;
+        background-color: rgb(210,210,210);
+        width: 8vw;
+        height: 8vw;
+        border: solid 0.5vw;
+        border-color: rgb(50,50,50);
+        bottom: 4vw;
+        left: 16vw;
+      }
+      .hensyuI {
+        position: absolute;
+        width: 7vw;
+        height: 7vw;
+        left: 50%;
+        right: 50%;
+        transform: translate(-50%,-50%);
+      }
+      .uehen,
+      .migihen,
+      .hidarihen,
+      .sitahen,
+      #kyokuhen,
+      #honbahen,
+      #kyotakuRhen {
+        position: absolute;
+        width: 30vw;
+        height: 5vw;
+        left: 50%;
+        top: 50%;
+        font-size: 3.5vw;
+        line-height: 5vw;
+      }
+      .uehen {
+        transform: translate(-50%,-350%);
+      }
+      .migihen {
+        transform: translate(50%,-50%);
+      }
+      .hidarihen {
+        transform: translate(-150%,-50%);
+      }
+      .sitahen {
+        transform: translate(-50%,250%);
+      }
+      .hensyukettei {
+        position: absolute;
+        right: 5vw;
+        bottom: 5vw;
+        width: 20vw;
+        height: 11vw;
+        border-radius: 3vw;
+        border: none;
+        background-color: rgb(255,120,120);
+      }
+      .hensyukettei::after {
+        content: "確定";
+        color: rgb(0,0,0);
+        white-space: nowrap;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        font-size: 7vw;
+      }
+      #honbahen {
+        top: 11vw;
+        position: absolute;
+        left: 20vw;
+      }
+      #kyokuhen {
+        top: 3vw;
+        position: absolute;
+        left: 20vw;
+      }
+      #kyotakuRhen {
+        top: 19vw;
+        position: absolute;
+        left: 20vw;
+      }
+      .khm {
+        top: 3vw;
+        position: absolute;
+        left: 2vw;
+      }
+      .hhm {
+        top: 11vw;
+        position: absolute;
+        left: 2vw;
+      }
+      .Rhm {
+        top: 19vw;
+        position: absolute;
+        left: 2vw;
+      }
+      .kyotaku {
+        position: absolute;
+        left: 3vw;
+        top: 3vw;
+      }
+      .kyotakuR {
+        position: absolute;
+        width: 2.5vw;
+        height: 10vw;
+        border-radius: 1vw;
+        background-color: rgb(255,255,255);
+      }
+      .kyotakuR::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        width: 1.5vw;
+        height: 1.5vw;
+        border-radius: 50%;
+        background-color: rgb(255,0,0);
+      }
+      .kyotakuRm {
+        position: absolute;
+        left: 4vw;
+        top: 0.5vw;
+        font-size: 6vw;
+      }
+      .kyotakuH {
+        position: absolute;
+        width: 2.5vw;
+        height: 10vw;
+        border-radius: 1vw;
+        background-color: rgb(255,255,255);
+        top: 13vw;
+      }
+      .kyotakuH::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-100%,-150%);
+        width: 0.9vw;
+        height: 0.9vw;
+        border-radius: 50%;
+        background-color: rgb(0,0,0);
+        box-shadow:
+          1vw 0vw rgb(0,0,0),
+          1vw 1vw rgb(0,0,0),
+          1vw 2vw rgb(0,0,0),
+          0 1vw rgb(0,0,0),
+          0 2vw rgb(0,0,0);
+      }
+      .kyotakuHm {
+        position: absolute;
+        left: 4vw;
+        top: 13.5vw;
+        font-size: 6vw;
+      }
+      .off {
+        display: none;
+      }
+      .notclick {
+        pointer-events: none;
+      }
+      .sitamai,
+      .uemai,
+      .hidarimai,
+      .migimai {
+        position: absolute;
+        width: 30vw;
+        height: 10vw;
+        border: solid 1vw;
+        left: 50%;
+        top: 50%;
+        line-height: 10vw;
+        text-align: center;
+        font-size: 5vw;
+      }
+      .hidarimai {
+        transform: translate(-170%,-50%) rotate(90deg);
+      }
+      .migimai {
+        transform: translate(70%,-50%) rotate(-90deg);
+      }
+      .uemai {
+        transform: translate(-50%,-350%) rotate(180deg);
+      }
+      .sitamai {
+        transform: translate(-50%,250%);
+      }
+      .red {
+        background-color: rgb(255,190,190);
+        border-color: rgb(255,140,140);
+      }
+      .blue {
+        background-color: rgb(190,190,255);
+        border-color: rgb(140,140,255);
+      }
+      .yama {
+        background-color: rgb(255,200,70);
+        color: rgb(70,70,70);
+      }
+      .rikaku {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 100vw;
+        height: 80vh;
+        z-index: 1;
+        background: rgb(255, 255, 230);
+      }
+      .sinri {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -125%);
+        background-color: rgb(230, 170, 100);
+        width: 80%;
+        height: 20%;
+        border: solid 2vw;
+        border-color: rgb(0, 0, 0);
+        border-radius: 2vw;
+      }
+      .sinri::after {
+        content: "立直";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(0,0,0);
+        font-family: yujiboku;
+        font-size: 12vw;
+        white-space: nowrap;
+      }
+      .dabri {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, 25%);
+        background-color: rgb(230, 170, 170);
+        width: 80%;
+        height: 20%;
+        border: solid 2vw;
+        border-color: rgb(0, 0, 0);
+        border-radius: 2vw;
+      }
+      .dabri::after {
+        content: "ダブル立直";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        color: rgb(0,0,0);
+        font-family: yujiboku;
+        font-size: 12vw;
+        white-space: nowrap;
+      }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>麻雀点数管理＆計算ツール</title>
+    <link rel="icon" href="majankankei.png">
+  </head>
+  <body>
+    <div class="number_player">
+      <button class="yonmaton"></button>
+      <button class="yonmahan"></button>
+      <button class="sanmaton"></button>
+      <button class="sanmahan"></button>
+    </div>
+    <div class="center">
+      <div class="sita"></div>
+      <div class="sitaten"></div>
+      <div class="migi"></div>
+      <div class="migiten"></div>
+      <div class="ue"></div>
+      <div class="ueten"></div>
+      <div class="hidari"></div>
+      <div class="hidariten"></div>
+      <button class="saiarea">
+        <div class="sai1">
+          <div class="me1"></div>
+        </div>
+        <div class="sai2">
+          <div class="me2"></div>
+        </div>
+      </button>
+      <div class="karioya"></div>
+      <div class="titya"></div>
+      <button class="start"></button>
+      <div class="centermu"></div>
+      <div class="centerms"></div>
+    </div>
+    <div class="migiB">
+      <div class="riM"></div>
+      <div class="hoM"></div>
+      <div class="riboM"></div>
+    </div>
+    <div class="migimai"></div>
+    <div class="migizyun"></div>
+    <div class="ueB">
+      <div class="riU"></div>
+      <div class="hoU"></div>
+      <div class="riboU"></div>
+    </div>
+    <div class="uemai"></div>
+    <div class="uezyun"></div>
+    <div class="hidariB">
+      <div class="riH"></div>
+      <div class="hoH"></div>
+      <div class="riboH"></div>
+    </div>
+    <div class="hidarimai"></div>
+    <div class="hidarizyun"></div>
+    <div class="sitaB">
+      <div class="riS"></div>
+      <div class="hoS"></div>
+      <div class="riboS"></div>
+    </div>
+    <div class="rikaku">
+      <div class="sinri"></div>
+      <div class="dabri"></div>
+    </div>
+    <div class="sitamai"></div>
+    <div class="sitazyun"></div>
+    <div class="tokutentop">
+      <div class="kakusi"></div>
+      <div class="tokutentopH"></div>
+      <div class="tokutentopM"></div>
+      <div class="tokutentopC"></div>
+    </div>
+    <div class="tokuten">
+      <form class="tumoron">
+        <label>
+          <input type="radio" name="mode" value="1" checked>
+          ツモ
+        </label>
+        <label>
+          <input type="radio" name="mode" value="0">
+          ロン
+        </label>
+      </form>
+      <form class="huro">副露
+        <label>
+          <input type="radio" name="huro" value="1">
+          あり
+        </label>
+        <label>
+          <input type="radio" name="huro" value="0" checked>
+          なし
+        </label>
+      </form>
+      <form class="hozyu">放銃者
+        <label>
+          <input type="radio" name="zyu" value="1">
+          上家
+        </label>
+        <label>
+          <input type="radio" name="zyu" value="2">
+          対面
+        </label>
+        <label>
+          <input type="radio" name="zyu" value="3">
+          下家
+        </label>
+      </form>
+      <label for="hansu" class="hansuL">翻数</label>
+      <select id="hansu" class="hansu">
+        <option value="0">翻数</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6,7</option>
+        <option value="8">8,9,10</option>
+        <option value="11">11,12</option>
+        <option value="13">役満</option>
+        <option value="14">二倍役満</option>
+        <option value="15">三倍役満</option>
+        <option value="16">四倍役満</option>
+        <option value="17">五倍役満</option>
+        <option value="18">六倍役満</option>
+        <option value="21">チョンボ</option>
+      </select>
+      <div class="keisan">
+        <span class="huLkI">符：</span>
+        <span class="huLk"></span>
+        <div class="hukeisan">
+          <label for="tokusyu">　固定符</label>
+          <select id="tokusyu"></select>
+          <div class="notkotei">
+            <br>
+            <span class="yaoL">　么九牌</span>
+            <br>
+            <label for="minko" class="ympL">　　明刻</label>
+            <select id="minko">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+            <label for="anko" class="yapL">暗刻</label>
+            <select id="anko">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+            <label for="minkan" class="ymkL">明槓</label>
+            <select id="minkan">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+            <label for="anko" class="yakL">暗槓</label>
+            <select id="ankan">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+            <br>
+            <span class="tyuL">　中張牌</span>
+            <br>
+            <label for="minkot" class="tmpL">　　明刻</label>
+            <select id="minkot">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+            <label for="ankot" class="tapL">暗刻</label>
+            <select id="ankot">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+            <label for="minkant" class="tmkL">明槓</label>
+            <select id="minkant">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+            <label for="ankot" class="takL">暗槓</label>
+            <select id="ankant">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+            <br>
+            <br>
+            <label for="atama" class="atmL">　雀頭</label>
+            <select id="atama">
+              <option value="0">雀頭</option>
+              <option value="1">数牌</option>
+              <option value="2">役牌</option>
+              <option value="3">連風牌</option>
+            </select>
+            <br>
+            <br>
+            <label for="mati" class="mtL">　待ち方</label>
+            <select id="mati">
+              <option value="0">待ち方</option>
+              <option value="1">リャンメン</option>
+              <option value="2">カンチャン</option>
+              <option value="3">ペンチャン</option>
+              <option value="4">シャンポン</option>
+              <option value="5">単騎</option>
+            </select>
+            <br>
+            <br>
+          </div>
+        </div>
+      </div>
+      <div class="hanhu">
+        <label for="hu" class="huL">符</label>
+        <select id="hu" class="hu">
+          <option value="符">符</option>
+        </select>
+      </div>
+      <div class="nyuryoku">
+        <lavel for="tensun" class="tensunL">点数</lavel>
+        <input id="tensun" class="tensun" type="number" step="1000">
+      </div>
+      <span class="tensu">点数：</span>
+      <span id="tensuH" class="tensuH"></span>
+      <button class="kettei"></button>
+      <div class="tokutenKetteiK"></div>
+      <div class="tokutenKettei">
+        <div class="m1"></div>
+        <div class="hanhuKettei"></div>
+        <span class="naiyou1s">支払い：</span>
+        <span class="naiyou1"></span>
+        <span class="naiyou2s">　得点：</span>
+        <span class="naiyou2"></span>
+        <button class="kyanseru"></button>
+        <button class="hukusu"></button>
+        <button class="kakutei"></button>
+      </div>
+    </div>
+    <button class="settei">
+      <div class="bo1"></div>
+      <div class="bo2"></div>
+      <div class="bo3"></div>
+      <div class="bo4"></div>
+      <div class="en1"></div>
+      <div class="en2"></div>
+    </button>
+    <div class="setteiK"></div>
+    <div class="setteiG">
+      <label for="syokiten" class="syokitenL">配給原点</label>
+      <input id="syokiten" class="syokiten" value="25000" type="number" step="10000">
+      <label for="hituyouten" class="hituyoutenL">一位必要点</label>
+      <input id="hituyouten" class="hituyouten" value="30000" type="number" step="10000">
+      <div class="tumozonL">ツモ損(三麻)</div>
+      <div class="tumozon">
+        <div class="tumozonS"></div>
+      </div>
+      <div class="kiriageL">切り上げ満貫</div>
+      <div class="kiriage">
+        <div class="kiriageS"></div>
+      </div>
+      <div class="tobiL">飛　び</div>
+      <div class="tobi">
+        <div class="tobiS"></div>
+      </div>
+    </div>
+    <button class="ryukyoku"></button>
+    <div class="ryukyokuK"></div>
+    <div class="ryukyokuG">
+      <button class="totyuryu"></button>
+      <button class="huturyu"></button>
+      <button class="huturyukettei"></button>
+      <div class="tenpaiM">
+        <div class="tenpaiMS"></div>
+      </div>
+      <div class="tenpaiU">
+        <div class="tenpaiUS"></div>
+      </div>
+      <div class="tenpaiS">
+        <div class="tenpaiSS"></div>
+      </div>
+      <div class="tenpaiH">
+        <div class="tenpaiHS"></div>
+      </div>
+      <button class="nagasimankan"></button>
+    </div>
+    <button class="hensyu">
+      <img src="hensyu.png" alt="" class="hensyuI"></img>
+    </button>
+    <div class="hensyuK">
+    </div>
+    <div class="hensyuG">
+      <input class="uehen" name="hensyut" type="number" step="1000">
+      <input class="migihen" name="hensyut" type="number" step="1000">
+      <input class="hidarihen" name="hensyut" type="number" step="1000">
+      <input class="sitahen" name="hensyut" type="number" step="1000">
+      <button class="hensyukettei"></button>
+      <label for="kyokuhen" class="khm">局数</label>
+      <input id="kyokuhen" name="hensyut" type="number" step="1">
+      <label for="honbahen" class="hhm">積み棒</label>
+      <input id="honbahen" name="hensyut" type="number" step="1">
+      <label for="kyotakuRhen" class="Rhm">供託</label>
+      <input id="kyotakuRhen" name="hensyut" type="number" step="1">
+    </div>
+    <div class="kyotaku">
+      <div class="kyotakuR"></div>
+      <span class="kyotakuRm">×0</span>
+      <div class="kyotakuH"></div>
+      <span class="kyotakuHm">×0</span>
+    </div>
+    <script>
+      const number_player = document.querySelector(".number_player")
+      const yonmatonB = document.querySelector(".yonmaton");
+      const yonmahanB = document.querySelector(".yonmahan");
+      const sanmatonB = document.querySelector(".sanmaton");
+      const sanmahanB = document.querySelector(".sanmahan");
+      let n1 = 0;
+      let n2 = 0;
+      let saiclasses = ["one","two","three","four","five","six"];
+      const me1 = document.querySelector(".me1");
+      const me2 = document.querySelector(".me2");
+      let saiareaB = 0;
+      const saiarea = document.querySelector(".saiarea");
+      const center = document.querySelector(".center");
+      const centermu = document.querySelector(".centermu");
+      const centerms = document.querySelector(".centerms");
+      const karioya = document.querySelector(".karioya");
+      let saisum = 0;
+      const sita = document.querySelector(".sita");
+      const migi = document.querySelector(".migi");
+      const ue = document.querySelector(".ue");
+      const hidari = document.querySelector(".hidari");
+      let hougakuclasses = ["ton","nan","sya","pei"];
+      const sai1 = document.querySelector(".sai1");
+      const sai2 = document.querySelector(".sai2");
+      let start = 0;
+      let starts = 0;
+      const startB = document.querySelector(".start");
+      let startclasses = ["migiS","ueS","hidariS","sitaS","off"];
+      let yonsan = 0;
+      const riM = document.querySelector(".riM");
+      const riU = document.querySelector(".riU");
+      const riH = document.querySelector(".riH");
+      const riS = document.querySelector(".riS");
+      const rikaku = document.querySelector(".rikaku");
+      const sinri = document.querySelector(".sinri");
+      const dabri = document.querySelector(".dabri");
+      const hoM = document.querySelector(".hoM");
+      const hoU = document.querySelector(".hoU");
+      const hoH = document.querySelector(".hoH");
+      const hoS = document.querySelector(".hoS");
+      const riboM = document.querySelector(".riboM");
+      const riboU = document.querySelector(".riboU");
+      const riboH = document.querySelector(".riboH");
+      const riboS = document.querySelector(".riboS");
+      const sitaten = document.querySelector(".sitaten");
+      const migiten = document.querySelector(".migiten");
+      const ueten = document.querySelector(".ueten");
+      const hidariten = document.querySelector(".hidariten");
+      const tokuten = document.querySelector(".tokuten");
+      const migizyun = document.querySelector(".migizyun");
+      const uezyun = document.querySelector(".uezyun");
+      const hidarizyun = document.querySelector(".hidarizyun");
+      const sitazyun = document.querySelector(".sitazyun");
+      let zyunclasses = ["itii","nii","sani","yoni"];
+      const tokutentop = document.querySelector(".tokutentop");
+      const tokutentopH = document.querySelector(".tokutentopH");
+      const tokutentopM = document.querySelector(".tokutentopM");
+      const tokutentopC = document.querySelector(".tokutentopC");
+      const keisan = document.querySelector(".keisan");
+      const hanhu = document.querySelector(".hanhu");
+      const nyuryoku = document.querySelector(".nyuryoku");
+      const tensu = document.querySelector(".tensu");
+      const settei = document.querySelector(".settei");
+      const setteiG = document.querySelector(".setteiG");
+      const setteiK = document.querySelector(".setteiK");
+      const ryukyoku = document.querySelector(".ryukyoku");
+      const ryukyokuG = document.querySelector(".ryukyokuG");
+      const ryukyokuK = document.querySelector(".ryukyokuK");
+      const syokiten = document.querySelector(".syokiten");
+      let motiten = Number(syokiten.value);
+      let tenM = motiten;
+      let tenU = motiten;
+      let tenH = motiten;
+      let tenS = motiten;
+      const hituyouten = document.querySelector(".hituyouten");
+      let agariten = Number(hituyouten.value);
+      const sw1 = document.querySelector(".tumozon");
+      const swS1 = document.querySelector(".tumozonS");
+      const sw2 = document.querySelector(".kiriage");
+      const swS2 = document.querySelector(".kiriageS");
+      const sw3 = document.querySelector(".tobi");
+      const swS3 = document.querySelector(".tobiS");
+      let kaisi = 0;
+      const select1 = document.getElementById("hansu");
+      const select2 = document.getElementById("hu");
+      let oya = 0;
+      let hora = 1;
+      const tensuH = document.getElementById("tensuH");
+      const hansu = document.querySelector(".hansu");
+      const hansuL = document.querySelector(".hansuL");
+      const hu = document.querySelector(".hu");
+      const tumoron = document.querySelector(".tumoron");
+      let base = 0;
+      let map  = 0;
+      let pay  = [];
+      let han = 0;
+      let husu = 0;
+      let husuM = 0;
+      let hozyuWho = 0;
+      let horaWho = 0;
+      let kyoku = 1;
+      let nansyu = 0;
+      let rihon = 0;
+      let rikyo = 0;
+      let honba = 0;
+      let honbaten = 0;
+      const kettei = document.querySelector(".kettei");
+      const tokutenKettei = document.querySelector(".tokutenKettei");
+      const tokutenKetteiK = document.querySelector(".tokutenKetteiK");
+      const kyanseru = document.querySelector(".kyanseru");
+      const kakutei = document.querySelector(".kakutei");
+      const naiyou1 = document.querySelector(".naiyou1");
+      const naiyou2 = document.querySelector(".naiyou2");
+      const hozyu = document.querySelector(".hozyu");
+      const huro = document.querySelector(".huro");
+      let huroor = 0;
+      const huL = document.querySelector(".huL");
+      const huLk = document.querySelector(".huLk");
+      const huLkI = document.querySelector(".huLkI");
+      const tokusyu = document.getElementById("tokusyu");
+      const hukeisan = document.querySelector(".hukeisan");
+      const notkotei = document.querySelector(".notkotei");
+      const select10 = document.getElementById("tokusyu");
+      const select11 = document.getElementById("minko");
+      const select12 = document.getElementById("anko");
+      const select13 = document.getElementById("minkan");
+      const select14 = document.getElementById("ankan");
+      const select15 = document.getElementById("minkot");
+      const select16 = document.getElementById("ankot");
+      const select17 = document.getElementById("minkant");
+      const select18 = document.getElementById("ankant");
+      const select19 = document.getElementById("atama");
+      const select20 = document.getElementById("mati");
+      let ymp = 0;
+      let yap = 0;
+      let ymk = 0;
+      let yak = 0;
+      let tmp = 0;
+      let tap = 0;
+      let tmk = 0;
+      let tak = 0;
+      let atm = 0;
+      let mt = 0;
+      let tks = 0;
+      const totyuryu = document.querySelector(".totyuryu");
+      const huturyu = document.querySelector(".huturyu");
+      const huturyukettei = document.querySelector(".huturyukettei");
+      const nagasimankan = document.querySelector(".nagasimankan");
+      const tenpaiM = document.querySelector(".tenpaiM");
+      const tenpaiU = document.querySelector(".tenpaiU");
+      const tenpaiS = document.querySelector(".tenpaiS");
+      const tenpaiH = document.querySelector(".tenpaiH");
+      const tenpaiMS = document.querySelector(".tenpaiMS");
+      const tenpaiUS = document.querySelector(".tenpaiUS");
+      const tenpaiSS = document.querySelector(".tenpaiSS");
+      const tenpaiHS = document.querySelector(".tenpaiHS");
+      let kityaM = 0;
+      let kityaU = 0;
+      let kityaS = 0;
+      let kityaH = 0;
+      let kityacheck = 0;
+      const hensyu = document.querySelector(".hensyu");
+      const hensyuG = document.querySelector(".hensyuG");
+      const hensyuK = document.querySelector(".hensyuK");
+      const hensyukettei = document.querySelector(".hensyukettei");
+      const uehen = document.querySelector(".uehen");
+      const migihen = document.querySelector(".migihen");
+      const hidarihen = document.querySelector(".hidarihen");
+      const sitahen = document.querySelector(".sitahen");
+      const kyokuhen = document.getElementById("kyokuhen");
+      const honbahen = document.getElementById("honbahen");
+      const kyotakuRhen = document.getElementById("kyotakuRhen");
+      const hukusu = document.querySelector(".hukusu");
+      const winds = ["東", "南", "西", "北"];
+      let windIndex = Math.floor((kyoku - 1) / yonsan) % winds.length;
+      let kyokuInWind = ((kyoku - 1) % yonsan) + 1;
+      const kyotaku = document.querySelector(".kyotaku");
+      const kyotakuRm = document.querySelector(".kyotakuRm");
+      const kyotakuHm = document.querySelector(".kyotakuHm");
+      const tensun = document.querySelector(".tensun");
+      const migimai = document.querySelector(".migimai");
+      const hidarimai = document.querySelector(".hidarimai");
+      const uemai = document.querySelector(".uemai");
+      const sitamai = document.querySelector(".sitamai");
+      let whori = 0;
+      
+      number_player.classList.remove("off");
+      center.classList.add("off");
+      centermu.classList.add("off");
+      centerms.classList.add("off");
+      sai1.classList.remove("off");
+      sai2.classList.remove("off");
+      saiarea.classList.remove("notclick");
+      startB.classList.add("off");
+      riM.classList.add("off");
+      riU.classList.add("off");
+      riH.classList.add("off");
+      riS.classList.add("off");
+      hoM.classList.add("off");
+      hoU.classList.add("off");
+      hoH.classList.add("off");
+      hoS.classList.add("off");
+      riboM.classList.add("off");
+      riboU.classList.add("off");
+      riboH.classList.add("off");
+      riboS.classList.add("off");
+      sitaten.classList.add("off");
+      ueten.classList.add("off");
+      hidariten.classList.add("off");
+      migiten.classList.add("off");
+      sitaten.textContent = motiten;
+      migiten.textContent = motiten;
+      ueten.textContent = motiten;
+      hidariten.textContent = motiten;
+      tokuten.classList.add("off");
+      tokutentop.classList.add("off");
+      tokutentopH.classList.add("toggleT");
+      tokutentopM.classList.remove("toggleT");
+      tokutentopC.classList.remove("toggleT");
+      keisan.classList.remove("off");
+      hanhu.classList.add("off");
+      nyuryoku.classList.add("off");
+      tensu.classList.remove("off");
+      setteiG.classList.add("off");
+      setteiK.classList.add("off");
+      ryukyoku.classList.add("off");
+      ryukyokuG.classList.add("off");
+      ryukyokuK.classList.add("off");
+      tokutenKettei.classList.add("off");
+      tokutenKetteiK.classList.add("off");
+      hozyu.classList.add("off");
+      huro.classList.add("off");
+      huturyukettei.classList.add("off");
+      tenpaiM.classList.add("off");
+      tenpaiU.classList.add("off");
+      tenpaiS.classList.add("off");
+      tenpaiH.classList.add("off");
+      hensyu.classList.add("off");
+      hensyuG.classList.add("off");
+      hensyuK.classList.add("off");
+      kyotaku.classList.add("off");
+      migimai.classList.add("off");
+      hidarimai.classList.add("off");
+      uemai.classList.add("off");
+      sitamai.classList.add("off");
+      rikaku.classList.add("off");
+      loaddata();
+      
+      yonmatonB.addEventListener("click", function () {
+        number_player.classList.add("off");
+        center.classList.remove("off");
+        yonsan = 4;
+        nansyu = 1;
+      });
+      yonmahanB.addEventListener("click", function () {
+        number_player.classList.add("off");
+        center.classList.remove("off");
+        yonsan = 4;
+        nansyu = 2;
+      });
+      sanmatonB.addEventListener("click", function () {
+        number_player.classList.add("off");
+        center.classList.remove("off");
+        yonsan = 3;
+        nansyu = 1;
+        uezyun.classList.add("off");
+      });
+      sanmahanB.addEventListener("click", function () {
+        number_player.classList.add("off");
+        center.classList.remove("off");
+        yonsan = 3;
+        nansyu = 2;
+        uezyun.classList.add("off");
+      });
+      
+      
+      function savedata() {
+        localStorage.setItem("syokiten", syokiten.value);
+        localStorage.setItem("hituyouten", hituyouten.value);
+        localStorage.setItem("tumozon", sw1.classList.contains("on"));
+        localStorage.setItem("kiriage", sw2.classList.contains("on"));
+        localStorage.setItem("tobi", sw3.classList.contains("on"));
+      }
+      function loaddata() {
+        const savedSyokiten = localStorage.getItem("syokiten");
+        if (savedSyokiten !== null) {
+          syokiten.value = savedSyokiten;
+          motiten = Number(syokiten.value);
+          tenM = motiten;
+          tenU = motiten;
+          tenH = motiten;
+          tenS = motiten;
+          if (kaisi === 0) {
+            update();
+          }
+        }
+        const savedHituyouten = localStorage.getItem("hituyouten");
+        if (savedHituyouten !== null) {
+          hituyouten.value = savedHituyouten;
+          agariten = Number(hituyouten.value);
+        }
+        if (localStorage.getItem("tumozon") === "true") {
+          sw1.classList.add("on");
+          swS1.classList.add("on");
+        }
+        if (localStorage.getItem("kiriage") === "true") {
+          sw2.classList.add("on");
+          swS2.classList.add("on");
+        }
+        if (localStorage.getItem("tobi") === "true") {
+          sw3.classList.add("on");
+          swS3.classList.add("on");
+        }
+      }
+      function spinsai() {
+        n1 = Math.floor(Math.random() * 6) + 1;
+        switch (n1) {
+          case 1:
+            me1.classList.remove(...saiclasses);
+            me1.classList.add("one");
+            break;
+          case 2:
+            me1.classList.remove(...saiclasses);
+            me1.classList.add("two");
+            break;
+          case 3:
+            me1.classList.remove(...saiclasses);
+            me1.classList.add("three");
+            break;
+          case 4:
+            me1.classList.remove(...saiclasses);
+            me1.classList.add("four");
+            break;
+          case 5:
+            me1.classList.remove(...saiclasses);
+            me1.classList.add("five");
+            break;
+          case 6:
+            me1.classList.remove(...saiclasses);
+            me1.classList.add("six");
+            break;
+        }
+        n2 = Math.floor(Math.random() * 6) + 1;
+        switch (n2) {
+          case 1:
+            me2.classList.remove(...saiclasses);
+            me2.classList.add("one");
+            break;
+          case 2:
+            me2.classList.remove(...saiclasses);
+            me2.classList.add("two");
+            break;
+          case 3:
+            me2.classList.remove(...saiclasses);
+            me2.classList.add("three");
+            break;
+          case 4:
+            me2.classList.remove(...saiclasses);
+            me2.classList.add("four");
+            break;
+          case 5:
+            me2.classList.remove(...saiclasses);
+            me2.classList.add("five");
+            break;
+          case 6:
+            me2.classList.remove(...saiclasses);
+            me2.classList.add("six");
+            break;
+        }
+      }
+      function risetmuki() {
+        migi.classList.remove(...hougakuclasses);
+        ue.classList.remove(...hougakuclasses);
+        sita.classList.remove(...hougakuclasses);
+        hidari.classList.remove(...hougakuclasses);
+      }
+      function hougakuyon() {
+        if (yonsan === 4) {
+          switch (saisum) {
+            case 2:
+            case 6:
+            case 10:
+              risetmuki();
+              migi.classList.add("ton");
+              ue.classList.add("nan");
+              hidari.classList.add("sya");
+              sita.classList.add("pei");
+              kityaM = 4;
+              kityaU = 3;
+              kityaH = 2;
+              kityaS = 1;
+              start = 1;
+              starts = 1;
+              break;
+            case 3:
+            case 7:
+            case 11:
+              risetmuki();
+              migi.classList.add("pei");
+              ue.classList.add("ton");
+              hidari.classList.add("nan");
+              sita.classList.add("sya");
+              kityaM = 1;
+              kityaU = 4;
+              kityaH = 3;
+              kityaS = 2;
+              start = 2;
+              starts = 2;
+              break;
+            case 4:
+            case 8:
+            case 12:
+              risetmuki();
+              migi.classList.add("sya");
+              ue.classList.add("pei");
+              hidari.classList.add("ton");
+              sita.classList.add("nan");
+              kityaM = 2;
+              kityaU = 1;
+              kityaH = 4;
+              kityaS = 3;
+              start = 3;
+              starts = 3;
+              break;
+            case 5:
+            case 9:
+              risetmuki();
+              migi.classList.add("nan");
+              ue.classList.add("sya");
+              hidari.classList.add("pei");
+              sita.classList.add("ton");
+              kityaM = 3;
+              kityaU = 2;
+              kityaH = 1;
+              kityaS = 4;
+              start = 4;
+              starts = 4;
+              break;
+          }
+        } else if (yonsan === 3) {
+          switch (saisum) {
+            case 2:
+            case 5:
+            case 8:
+            case 11:
+              risetmuki();
+              migi.classList.add("ton");
+              hidari.classList.add("nan");
+              sita.classList.add("sya");
+              kityaM = 3;
+              kityaH = 2;
+              kityaS = 1;
+              start = 1;
+              starts = 1;
+              break;
+            case 3:
+            case 6:
+            case 9:
+            case 12:
+              risetmuki();
+              migi.classList.add("sya");
+              hidari.classList.add("ton");
+              sita.classList.add("nan");
+              kityaM = 1;
+              kityaH = 3;
+              kityaS = 2;
+              start = 2;
+              starts = 2;
+              break;
+            case 4:
+            case 7:
+            case 10:
+              risetmuki();
+              migi.classList.add("nan");
+              hidari.classList.add("sya");
+              sita.classList.add("ton");
+              kityaM = 2;
+              kityaH = 1;
+              kityaS = 3;
+              start = 3;
+              starts = 3;
+              break;
+          }
+        }
+      }
+      function update() {
+        sitaten.textContent = tenS;
+        migiten.textContent = tenM;
+        ueten.textContent = tenU;
+        hidariten.textContent = tenH;
+      }
+      function kesuB() {
+        hensyu.classList.add("off");
+        hensyuG.classList.add("off");
+        hensyuK.classList.add("off");
+        ryukyoku.classList.add("off");
+        ryukyokuG.classList.add("off");
+        ryukyokuK.classList.add("off");
+        riM.classList.add("off");
+        hoM.classList.add("off");
+        riU.classList.add("off");
+        hoU.classList.add("off");
+        riH.classList.add("off");
+        hoH.classList.add("off");
+        riS.classList.add("off");
+        hoS.classList.add("off");
+        kyotaku.classList.add("off");
+      }
+      function nextH(el) {
+        if (yonsan === 4) {
+          if (el.classList.contains("ton")) {
+            el.classList.remove(...hougakuclasses);
+            el.classList.add("pei");
+          } else if (el.classList.contains("nan")) {
+            el.classList.remove(...hougakuclasses);
+            el.classList.add("ton");
+          } else if (el.classList.contains("sya")) {
+            el.classList.remove(...hougakuclasses);
+            el.classList.add("nan");
+          } else if (el.classList.contains("pei")) {
+            el.classList.remove(...hougakuclasses);
+            el.classList.add("sya");
+          }
+        } else if (yonsan === 3) {
+          if (el.classList.contains("ton")) {
+            el.classList.remove(...hougakuclasses);
+            el.classList.add("sya");
+          } else if (el.classList.contains("nan")) {
+            el.classList.remove(...hougakuclasses);
+            el.classList.add("ton");
+          } else if (el.classList.contains("sya")) {
+            el.classList.remove(...hougakuclasses);
+            el.classList.add("nan");
+          }
+        }
+      }
+      saiarea.addEventListener("click", function () {
+        if (saiareaB === 0) {
+          spinsai();
+          karioya.classList.add("off");
+          saiareaB = 1;
+          saisum = n1 + n2;
+          hougakuyon();
+          sitaten.classList.remove("off");
+          hidariten.classList.remove("off");
+          migiten.classList.remove("off");
+          if (yonsan === 4) {
+            ueten.classList.remove("off");
+          }
+        } else if (saiareaB === 1) {
+          spinsai();
+          saiarea.classList.add("notclick");
+          saiareaB = 2;
+          saisum = n1 + n2;
+          startB.classList.remove(...startclasses);
+          if (yonsan === 4) {
+            switch (starts) {
+              case 1:
+                startB.classList.add("migiS")
+                break;
+              case 2:
+                startB.classList.add("ueS")
+                break;
+              case 3:
+                startB.classList.add("hidariS")
+                break;
+              case 4:
+                startB.classList.add("sitaS")
+                break;
+            }
+            switch (saisum + start) {
+              case 2:
+              case 6:
+              case 10:
+              case 14:
+                migiten.classList.add("yama");
+                migiten.textContent = saisum;
+                break;
+              case 3:
+              case 7:
+              case 11:
+              case 15:
+                ueten.classList.add("yama");
+                ueten.textContent = saisum;
+                break;
+              case 4:
+              case 8:
+              case 12:
+              case 16:
+                hidariten.classList.add("yama");
+                hidariten.textContent = saisum;
+                break;
+              case 5:
+              case 9:
+              case 13:
+                sitaten.classList.add("yama");
+                sitaten.textContent = saisum;
+                break;
+            }
+          } else if (yonsan === 3) {
+            switch (starts) {
+              case 1:
+                startB.classList.add("migiS")
+                break;
+              case 2:
+                startB.classList.add("hidariS")
+                break;
+              case 3:
+                startB.classList.add("sitaS")
+                break;
+            }
+            switch (saisum + start) {
+              case 2:
+              case 5:
+              case 8:
+              case 11:
+              case 14:
+                migiten.classList.add("yama");
+                migiten.textContent = saisum;
+                break;
+              case 3:
+              case 6:
+              case 9:
+              case 12:
+              case 15:
+                hidariten.classList.add("yama");
+                hidariten.textContent = saisum;
+                break;
+              case 4:
+              case 7:
+              case 10:
+              case 13:
+              case 16:
+                sitaten.classList.add("yama");
+                sitaten.textContent = saisum;
+                break;
+            }
+          }
+        }
+      });
+      function tokutenGriset () {
+        select1.value = "0";
+        select2.value = "符";
+        tensun.value = "0";
+        select10.value = "なし";
+        select11.value = "0";
+        select12.value = "0";
+        select13.value = "0";
+        select14.value = "0";
+        select15.value = "0";
+        select16.value = "0";
+        select17.value = "0";
+        select18.value = "0";
+        select19.value = "0";
+        select20.value = "0";
+        document.querySelector('input[name="mode"][value="1"]').checked = true;
+        document.querySelector('input[name="huro"][value="0"]').checked = true;
+        document.querySelector('input[name="zyu"][value="1"]').checked = false;
+        document.querySelector('input[name="zyu"][value="2"]').checked = false;
+        document.querySelector('input[name="zyu"][value="3"]').checked = false;
+        sentaku();
+        keisanT();
+        hozyu.classList.add("off");
+      }
+      function syukyoku() {
+        const rankTargets = yonsan === 3
+          ? [
+              { ten: tenM, kitya: kityaM, el: migizyun },
+              { ten: tenS, kitya: kityaS, el: sitazyun },
+              { ten: tenH, kitya: kityaH, el: hidarizyun }
+            ]
+          : [
+              { ten: tenM, kitya: kityaM, el: migizyun },
+              { ten: tenS, kitya: kityaS, el: sitazyun },
+              { ten: tenH, kitya: kityaH, el: hidarizyun },
+              { ten: tenU, kitya: kityaU, el: uezyun }
+            ];
+        [migizyun, sitazyun, hidarizyun, uezyun].forEach((el) => {
+          el.classList.remove(...zyunclasses);
+        });
+        const ordered = rankTargets.slice().sort((a, b) => {
+          if (a.ten !== b.ten) {
+            return b.ten - a.ten;
+          }
+          return b.kitya - a.kitya;
+        });
+        if (ordered.length > 0 && rikyo > 0) {
+          ordered[0].ten += rikyo * 1000;
+        }
+        ordered.slice().sort((a, b) => {
+          if (a.ten !== b.ten) {
+            return b.ten - a.ten;
+          }
+          return b.kitya - a.kitya;
+        }).forEach((target, index) => {
+          target.el.classList.add(zyunclasses[index]);
+        });
+        saiarea.classList.add("syuu");
+        kesuB();
+        sai1.classList.add("off");
+        sai2.classList.add("off");
+        centermu.classList.add("off");
+        centerms.classList.add("off");
+        tokuten.classList.add("off");
+        tokutentop.classList.add("off");
+        saiarea.classList.add("notclick");
+      }
+      startB.addEventListener("click", function () {
+        migiten.classList.remove("yama");
+        ueten.classList.remove("yama");
+        sitaten.classList.remove("yama");
+        hidariten.classList.remove("yama");
+        update();
+        startB.classList.add("off");
+        sai1.classList.add("off");
+        centermu.classList.remove("off");
+        centerms.classList.remove("off");
+        sai2.classList.add("off");
+        hensyu.classList.remove("off");
+        ryukyoku.classList.remove("off");
+        kyotaku.classList.remove("off");
+        if (tenM >= 1000) {
+          riM.classList.remove("off");
+        }
+        hoM.classList.remove("off");
+        if (tenH >= 1000) {
+          riH.classList.remove("off");
+        }
+        hoH.classList.remove("off");
+        if (tenS >= 1000) {
+          riS.classList.remove("off");
+        }
+        hoS.classList.remove("off");
+        kaisi = 1;
+        if (yonsan === 4) {
+          if (tenU >= 1000) {
+            riU.classList.remove("off");
+          }
+          hoU.classList.remove("off");
+        }
+        windIndex = Math.floor((kyoku - 1) / yonsan) % winds.length;
+        kyokuInWind = ((kyoku - 1) % yonsan) + 1;
+        centermu.textContent = winds[windIndex] + kyokuInWind + "局";
+        centerms.textContent = honba + "本場";
+        kyotakuHm.textContent = "×" + honba;
+      });
+      riM.addEventListener("click", function () {
+        rikaku.classList.remove("off");
+        whori = 1;
+      });
+      riU.addEventListener("click", function () {
+        rikaku.classList.remove("off");
+        whori = 2;
+      });
+      riH.addEventListener("click", function () {
+        rikaku.classList.remove("off");
+        whori = 3;
+      });
+      riS.addEventListener("click", function () {
+        rikaku.classList.remove("off");
+        whori = 4;
+      });
+      sinri.addEventListener("click", function () {
+        if (whori === 1) {
+          riM.classList.add("off");
+          riboM.classList.remove("off");
+          tenM -= 1000;
+        } else if (whori === 2) {
+          riU.classList.add("off");
+          riboU.classList.remove("off");
+          tenU -= 1000;
+        } else if (whori === 3) {
+          riH.classList.add("off");
+          riboH.classList.remove("off");
+          tenH -= 1000;
+        } else if (whori === 4) {
+          riS.classList.add("off");
+          riboS.classList.remove("off");
+          tenS -= 1000;
+        }
+        rihon += 1;
+        rikaku.classList.add("off");
+        update();
+      });
+      dabri.addEventListener("click", function () {
+        if (whori === 1) {
+          riM.classList.add("off");
+          riboM.classList.remove("off");
+          tenM -= 2000;
+        } else if (whori === 2) {
+          riU.classList.add("off");
+          riboU.classList.remove("off");
+          tenU -= 2000;
+        } else if (whori === 3) {
+          riH.classList.add("off");
+          riboH.classList.remove("off");
+          tenH -= 2000;
+        } else if (whori === 4) {
+          riS.classList.add("off");
+          riboS.classList.remove("off");
+          tenS -= 2000;
+        }
+        rihon += 1;
+        rikaku.classList.add("off");
+        update();
+      });
+      hoM.addEventListener("click", function () {
+        kesuB();
+        tokutenGriset();
+        tokuten.classList.remove("off");
+        tokutentop.classList.remove("off");
+        if (migi.classList.contains("ton")) {
+          oya = 1;
+        }
+        horaWho = 1;
+        keisanT();
+      });
+      hoU.addEventListener("click", function () {
+        kesuB();
+        tokutenGriset();
+        tokuten.classList.remove("off");
+        tokutentop.classList.remove("off");
+        if (ue.classList.contains("ton")) {
+          oya = 1;
+        }
+        horaWho = 2;
+        keisanT();
+      });
+      hoS.addEventListener("click", function () {
+        kesuB();
+        tokutenGriset();
+        tokuten.classList.remove("off");
+        tokutentop.classList.remove("off");
+        if (sita.classList.contains("ton")) {
+          oya = 1;
+        }
+        horaWho = 3;
+        keisanT();
+      });
+      hoH.addEventListener("click", function () {
+        kesuB();
+        tokutenGriset();
+        tokuten.classList.remove("off");
+        tokutentop.classList.remove("off");
+        if (hidari.classList.contains("ton")) {
+          oya = 1;
+        }
+        horaWho = 4;
+        keisanT();
+      });
+      tokutentopH.addEventListener("click", function () {
+        if (tokutentopM.classList.contains("toggleT") || tokutentopC.classList.contains("toggleT")) {
+          tokutentopH.classList.add("toggleT");
+          tokutentopM.classList.remove("toggleT");
+          tokutentopC.classList.remove("toggleT");
+          keisan.classList.remove("off");
+          hanhu.classList.add("off");
+          nyuryoku.classList.add("off");
+          tensu.classList.remove("off");
+          tensuH.classList.remove("off");
+          hansu.classList.remove("off");
+          hansuL.classList.remove("off");
+          if (hora === 0) {
+            huro.classList.remove("off");
+          } else {
+            huro.classList.add("off");
+          }
+          keisanT();
+        }
+      });
+      tokutentopM.addEventListener("click", function () {
+        if (tokutentopH.classList.contains("toggleT") || tokutentopC.classList.contains("toggleT")) {
+          tokutentopH.classList.remove("toggleT");
+          tokutentopM.classList.add("toggleT");
+          tokutentopC.classList.remove("toggleT");
+          keisan.classList.add("off");
+          hanhu.classList.remove("off");
+          nyuryoku.classList.add("off");
+          tensu.classList.remove("off");
+          tensuH.classList.remove("off");
+          hansu.classList.remove("off");
+          hansuL.classList.remove("off");
+          huro.classList.add("off");
+          keisanT();
+        }
+      });
+      tokutentopC.addEventListener("click", function () {
+        if (tokutentopH.classList.contains("toggleT") || tokutentopM.classList.contains("toggleT")) {
+          tokutentopH.classList.remove("toggleT");
+          tokutentopM.classList.remove("toggleT");
+          tokutentopC.classList.add("toggleT");
+          keisan.classList.add("off");
+          hanhu.classList.add("off");
+          nyuryoku.classList.remove("off");
+          tensu.classList.add("off");
+          tensuH.classList.add("off");
+          hansu.classList.add("off");
+          hansuL.classList.add("off");
+          huro.classList.add("off");
+          map = 0;
+          pay = [0,0];
+          tensun.value = "0";
+        }
+      });
+      tensun.addEventListener("change", function () {
+        map = Number(tensun.value);
+        if (hora === 0) {
+          pay = [map];
+        } else {
+          pay = [(Math.ceil(map / yonsan * 2 / 100) * 100),(Math.ceil(map / yonsan / 100) * 100)];
+        }
+      });
+      kettei.addEventListener("click", function () {
+        han = Number(select1.value);
+        if (!Number.isNaN(map) && ((tokutentopH.classList.contains("toggleT") && (han >= 5 || (0 < han && han < 5 && ((tokusyu.value !== "なし") || (tokusyu.value === "なし" && select19.value !== "0" && select20.value !== "0"))))) || (tokutentopM.classList.contains("toggleT") && han > 0 && ((0 < han && han < 5 && select2.value !== "符") || (han >= 5))) || (tokutentopC.classList.contains("toggleT")))) {
+          if (hora === 1 || hozyuWho !== 0) {
+            tokutenKettei.classList.remove("off");
+            tokutenKetteiK.classList.remove("off");
+            honbaten = honba * ((yonsan - 1) * 100);
+            kakutei.classList.remove("off");
+            if (hora === 1) {
+              if (oya === 1) {
+                if (pay[0] === pay[1]) {
+                  naiyou1.textContent = pay[1] + "オール";
+                } else {
+                  naiyou1.textContent = pay[1] + "・" + pay[0];
+                }
+                naiyou2.textContent = map;
+              } else if (oya === 0) {
+                naiyou1.textContent = pay[1] + "・" + pay[0];
+                naiyou2.textContent = map;
+              }
+            } else if (hora === 0) {
+              naiyou1.textContent = map;
+              naiyou2.textContent = map;
+            }
+          }
+        }
+        if (select1.value === "21") {
+          hukusu.classList.add("off");
+        } else {
+          hukusu.classList.remove("off");
+        }
+        if (tokutentopC.classList.contains("toggleT")) {
+          map = Number(tensun.value);
+        }
+      });
+      tokutenKetteiK.addEventListener("click", function () {
+        tokutenKettei.classList.add("off");
+        tokutenKetteiK.classList.add("off");
+      });
+      kyanseru.addEventListener("click", function () {
+        tokutenKettei.classList.add("off");
+        tokutenKetteiK.classList.add("off");
+      });
+      kakutei.addEventListener("click", function () {
+        if (hora === 0) {
+          if (horaWho === 1) {
+            tenM += map + ((rihon + rikyo) * 1000) + honbaten;
+            migimai.classList.remove("off");
+            migimai.classList.add("red");
+            migimai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+            switch (hozyuWho) {
+              case 1:
+                tenS -= pay[0] + honbaten;
+                sitamai.classList.add("blue");
+                sitamai.textContent = "-" + (pay[0] + honbaten);
+                sitamai.classList.remove("off");
+                break;
+              case 2:
+                tenH -= pay[0] + honbaten;
+                hidarimai.classList.add("blue");
+                hidarimai.textContent = "-" + (pay[0] + honbaten);
+                hidarimai.classList.remove("off");
+                break;
+              case 3:
+                tenU -= pay[0] + honbaten;
+                uemai.classList.add("blue");
+                uemai.textContent = "-" + (pay[0] + honbaten);
+                uemai.classList.remove("off");
+                break;
+            }
+          } else if (horaWho === 2) {
+            tenU += map + ((rihon + rikyo) * 1000) + honbaten;
+            uemai.classList.remove("off");
+            uemai.classList.add("red");
+            uemai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+            switch (hozyuWho) {
+              case 1:
+                tenM -= pay[0] + honbaten;
+                migimai.classList.add("blue");
+                migimai.textContent = "-" + (pay[0] + honbaten);
+                migimai.classList.remove("off");
+                break;
+              case 2:
+                tenS -= pay[0] + honbaten;
+                sitamai.classList.add("blue");
+                sitamai.textContent = "-" + (pay[0] + honbaten);
+                sitamai.classList.remove("off");
+                break;
+              case 3:
+                tenH -= pay[0] + honbaten;
+                hidarimai.classList.add("blue");
+                hidarimai.textContent = "-" + (pay[0] + honbaten);
+                hidarimai.classList.remove("off");
+                break;
+            }
+          } else if (horaWho === 3) {
+            tenS += map + ((rihon + rikyo) * 1000) + honbaten;
+            sitamai.classList.remove("off");
+            sitamai.classList.add("red");
+            sitamai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+            switch (hozyuWho) {
+              case 1:
+                tenH -= pay[0] + honbaten;
+                hidarimai.classList.add("blue");
+                hidarimai.textContent = "-" + (pay[0] + honbaten);
+                hidarimai.classList.remove("off");
+                break;
+              case 2:
+                tenU -= pay[0] + honbaten;
+                uemai.classList.add("blue");
+                uemai.textContent = "-" + (pay[0] + honbaten);
+                uemai.classList.remove("off");
+                break;
+              case 3:
+                tenM -= pay[0] + honbaten;
+                migimai.classList.add("blue");
+                migimai.textContent = "-" + (pay[0] + honbaten);
+                migimai.classList.remove("off");
+                break;
+            }
+          } else if (horaWho === 4) {
+            tenH += map + ((rihon + rikyo) * 1000) + honbaten;
+            hidarimai.classList.remove("off");
+            hidarimai.classList.add("red");
+            hidarimai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+            switch (hozyuWho) {
+              case 1:
+                tenU -= pay[0] + honbaten;
+                uemai.classList.add("blue");
+                uemai.textContent = "-" + (pay[0] + honbaten);
+                uemai.classList.remove("off");
+                break;
+              case 2:
+                tenM -= pay[0] + honbaten;
+                migimai.classList.add("blue");
+                migimai.textContent = "-" + (pay[0] + honbaten);
+                migimai.classList.remove("off");
+                break;
+              case 3:
+                tenS -= pay[0] + honbaten;
+                sitamai.classList.add("blue");
+                sitamai.textContent = "-" + (pay[0] + honbaten);
+                sitamai.classList.remove("off");
+                break;
+            }
+          }
+        } else if (hora === 1 && select1.value !== "21") {
+          if (oya === 1) {
+            switch (horaWho) {
+              case 1:
+                tenU -= pay[0] + (honbaten / (yonsan - 1));
+                tenS -= pay[0] + (honbaten / (yonsan - 1));
+                tenH -= pay[0] + (honbaten / (yonsan - 1));
+                tenM += map + ((rihon + rikyo) * 1000) + honbaten;
+                uemai.classList.add("blue");
+                sitamai.classList.add("blue");
+                hidarimai.classList.add("blue");
+                migimai.classList.add("red");
+                uemai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                migimai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+                break;
+              case 2:
+                tenM -= pay[0] + (honbaten / (yonsan - 1));
+                tenS -= pay[0] + (honbaten / (yonsan - 1));
+                tenH -= pay[0] + (honbaten / (yonsan - 1));
+                tenU += map + ((rihon + rikyo) * 1000) + honbaten;
+                migimai.classList.add("blue");
+                sitamai.classList.add("blue");
+                hidarimai.classList.add("blue");
+                uemai.classList.add("red");
+                migimai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                uemai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+                break;
+              case 3:
+                tenM -= pay[0] + (honbaten / (yonsan - 1));
+                tenH -= pay[0] + (honbaten / (yonsan - 1));
+                tenU -= pay[0] + (honbaten / (yonsan - 1));
+                tenS += map + ((rihon + rikyo) * 1000) + honbaten;
+                migimai.classList.add("blue");
+                uemai.classList.add("blue");
+                hidarimai.classList.add("blue");
+                sitamai.classList.add("red");
+                migimai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                uemai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+                break;
+              case 4:
+                tenM -= pay[0] + (honbaten / (yonsan - 1));
+                tenS -= pay[0] + (honbaten / (yonsan - 1));
+                tenU -= pay[0] + (honbaten / (yonsan - 1));
+                tenH += map + ((rihon + rikyo) * 1000) + honbaten;
+                migimai.classList.add("blue");
+                sitamai.classList.add("blue");
+                uemai.classList.add("blue");
+                hidarimai.classList.add("red");
+                migimai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                uemai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+                break;
+            }
+            migimai.classList.remove("off");
+            hidarimai.classList.remove("off");
+            sitamai.classList.remove("off");
+            if (yonsan === 4) {
+              uemai.classList.remove("off");
+            }
+          } else if (oya === 0) {
+            if (horaWho === 1) {
+              if (ue.classList.contains("ton")) {
+                tenU -= pay[0] + (honbaten / (yonsan - 1));
+                tenS -= pay[1] + (honbaten / (yonsan - 1));
+                tenH -= pay[1] + (honbaten / (yonsan - 1));
+                tenM += map + ((rihon + rikyo) * 1000) + honbaten;
+                uemai.classList.add("blue");
+                sitamai.classList.add("blue");
+                hidarimai.classList.add("blue");
+                migimai.classList.add("red");
+                uemai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                migimai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+              } else if (sita.classList.contains("ton")) {
+                tenU -= pay[1] + (honbaten / (yonsan - 1));
+                tenS -= pay[0] + (honbaten / (yonsan - 1));
+                tenH -= pay[1] + (honbaten / (yonsan - 1));
+                tenM += map + ((rihon + rikyo) * 1000) + honbaten;
+                uemai.classList.add("blue");
+                sitamai.classList.add("blue");
+                hidarimai.classList.add("blue");
+                migimai.classList.add("red");
+                uemai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                migimai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+              } else if (hidari.classList.contains("ton")) {
+                tenU -= pay[1] + (honbaten / (yonsan - 1));
+                tenS -= pay[1] + (honbaten / (yonsan - 1));
+                tenH -= pay[0] + (honbaten / (yonsan - 1));
+                tenM += map + ((rihon + rikyo) * 1000) + honbaten;
+                uemai.classList.add("blue");
+                sitamai.classList.add("blue");
+                hidarimai.classList.add("blue");
+                migimai.classList.add("red");
+                uemai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                migimai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+              }
+            } else if (horaWho === 2) {
+              if (migi.classList.contains("ton")) {
+                tenM -= pay[0] + (honbaten / (yonsan - 1));
+                tenS -= pay[1] + (honbaten / (yonsan - 1));
+                tenH -= pay[1] + (honbaten / (yonsan - 1));
+                tenU += map + ((rihon + rikyo) * 1000) + honbaten;
+                migimai.classList.add("blue");
+                sitamai.classList.add("blue");
+                hidarimai.classList.add("blue");
+                uemai.classList.add("red");
+                migimai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                uemai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+              } else if (sita.classList.contains("ton")) {
+                tenM -= pay[1] + (honbaten / (yonsan - 1));
+                tenS -= pay[0] + (honbaten / (yonsan - 1));
+                tenH -= pay[1] + (honbaten / (yonsan - 1));
+                tenU += map + ((rihon + rikyo) * 1000) + honbaten;
+                migimai.classList.add("blue");
+                sitamai.classList.add("blue");
+                hidarimai.classList.add("blue");
+                uemai.classList.add("red");
+                migimai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                uemai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+              } else if (hidari.classList.contains("ton")) {
+                tenM -= pay[1] + (honbaten / (yonsan - 1));
+                tenS -= pay[1] + (honbaten / (yonsan - 1));
+                tenH -= pay[0] + (honbaten / (yonsan - 1));
+                tenU += map + ((rihon + rikyo) * 1000) + honbaten;
+                migimai.classList.add("blue");
+                sitamai.classList.add("blue");
+                hidarimai.classList.add("blue");
+                uemai.classList.add("red");
+                migimai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                uemai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+              }
+            } else if (horaWho === 3) {
+              if (migi.classList.contains("ton")) {
+                tenM -= pay[0] + (honbaten / (yonsan - 1));
+                tenH -= pay[1] + (honbaten / (yonsan - 1));
+                tenU -= pay[1] + (honbaten / (yonsan - 1));
+                tenS += map + ((rihon + rikyo) * 1000) + honbaten;
+                migimai.classList.add("blue");
+                uemai.classList.add("blue");
+                hidarimai.classList.add("blue");
+                sitamai.classList.add("red");
+                migimai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                uemai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+              } else if (hidari.classList.contains("ton")) {
+                tenM -= pay[1] + (honbaten / (yonsan - 1));
+                tenH -= pay[0] + (honbaten / (yonsan - 1));
+                tenU -= pay[1] + (honbaten / (yonsan - 1));
+                tenS += map + ((rihon + rikyo) * 1000) + honbaten;
+                migimai.classList.add("blue");
+                uemai.classList.add("blue");
+                hidarimai.classList.add("blue");
+                sitamai.classList.add("red");
+                migimai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                uemai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+              } else if (ue.classList.contains("ton")) {
+                tenM -= pay[1] + (honbaten / (yonsan - 1));
+                tenH -= pay[1] + (honbaten / (yonsan - 1));
+                tenU -= pay[0] + (honbaten / (yonsan - 1));
+                tenS += map + ((rihon + rikyo) * 1000) + honbaten;
+                migimai.classList.add("blue");
+                uemai.classList.add("blue");
+                hidarimai.classList.add("blue");
+                sitamai.classList.add("red");
+                migimai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                uemai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+              }
+            } else if (horaWho === 4) {
+              if (migi.classList.contains("ton")) {
+                tenM -= pay[0] + (honbaten / (yonsan - 1));
+                tenS -= pay[1] + (honbaten / (yonsan - 1));
+                tenU -= pay[1] + (honbaten / (yonsan - 1));
+                tenH += map + ((rihon + rikyo) * 1000) + honbaten;
+                migimai.classList.add("blue");
+                sitamai.classList.add("blue");
+                uemai.classList.add("blue");
+                hidarimai.classList.add("red");
+                migimai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                uemai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+              } else if (sita.classList.contains("ton")) {
+                tenM -= pay[1] + (honbaten / (yonsan - 1));
+                tenS -= pay[0] + (honbaten / (yonsan - 1));
+                tenU -= pay[1] + (honbaten / (yonsan - 1));
+                tenH += map + ((rihon + rikyo) * 1000) + honbaten;
+                migimai.classList.add("blue");
+                sitamai.classList.add("blue");
+                uemai.classList.add("blue");
+                hidarimai.classList.add("red");
+                migimai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                uemai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+              } else if (ue.classList.contains("ton")) {
+                tenM -= pay[1] + (honbaten / (yonsan - 1));
+                tenS -= pay[1] + (honbaten / (yonsan - 1));
+                tenU -= pay[0] + (honbaten / (yonsan - 1));
+                tenH += map + ((rihon + rikyo) * 1000) + honbaten;
+                migimai.classList.add("blue");
+                sitamai.classList.add("blue");
+                uemai.classList.add("blue");
+                hidarimai.classList.add("red");
+                migimai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                sitamai.textContent = "-" + (pay[1] + (honbaten / (yonsan - 1)));
+                uemai.textContent = "-" + (pay[0] + (honbaten / (yonsan - 1)));
+                hidarimai.textContent = "+" + (map + ((rihon + rikyo) * 1000) + honbaten);
+              }
+            }
+            migimai.classList.remove("off");
+            hidarimai.classList.remove("off");
+            sitamai.classList.remove("off");
+            if (yonsan === 4) {
+              uemai.classList.remove("off");
+            }
+          }
+        } else if (hora === 1 && select1.value === "21") {
+          if (oya === 1) {
+            switch (horaWho) {
+              case 1:
+                tenU += pay[0];
+                tenS += pay[0];
+                tenH += pay[0];
+                tenM += map;
+                uemai.classList.add("red");
+                sitamai.classList.add("red");
+                hidarimai.classList.add("red");
+                migimai.classList.add("blue");
+                uemai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[0];
+                migimai.textContent = map;
+                break;
+              case 2:
+                tenM += pay[0];
+                tenS += pay[0];
+                tenH += pay[0];
+                tenU += map;
+                migimai.classList.add("red");
+                sitamai.classList.add("red");
+                hidarimai.classList.add("blue");
+                uemai.classList.add("red");
+                migimai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[0];
+                uemai.textContent = map;
+                break;
+              case 3:
+                tenM += pay[0];
+                tenH += pay[0];
+                tenU += pay[0];
+                tenS += map;
+                migimai.classList.add("red");
+                uemai.classList.add("red");
+                hidarimai.classList.add("red");
+                sitamai.classList.add("blue");
+                migimai.textContent = "+" + pay[0];
+                uemai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[0];
+                sitamai.textContent = map;
+                break;
+              case 4:
+                tenM += pay[0];
+                tenS += pay[0];
+                tenU += pay[0];
+                tenH += map;
+                migimai.classList.add("red");
+                sitamai.classList.add("red");
+                uemai.classList.add("red");
+                hidarimai.classList.add("blue");
+                migimai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[0];
+                uemai.textContent = "+" + pay[0];
+                hidarimai.textContent = map;
+                break;
+            }
+            migimai.classList.remove("off");
+            hidarimai.classList.remove("off");
+            sitamai.classList.remove("off");
+            if (yonsan === 4) {
+              uemai.classList.remove("off");
+            }
+          } else if (oya === 0) {
+            if (horaWho === 1) {
+              if (ue.classList.contains("ton")) {
+                tenU += pay[0];
+                tenS += pay[1];
+                tenH += pay[1];
+                tenM += map;
+                uemai.classList.add("red");
+                sitamai.classList.add("red");
+                hidarimai.classList.add("red");
+                migimai.classList.add("blue");
+                uemai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[1];
+                migimai.textContent = map;
+              } else if (sita.classList.contains("ton")) {
+                tenU += pay[1];
+                tenS += pay[0];
+                tenH += pay[1];
+                tenM += map;
+                uemai.classList.add("red");
+                sitamai.classList.add("red");
+                hidarimai.classList.add("red");
+                migimai.classList.add("blue");
+                uemai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[1];
+                migimai.textContent = map;
+              } else if (hidari.classList.contains("ton")) {
+                tenU += pay[1];
+                tenS += pay[1];
+                tenH += pay[0];
+                tenM += map;
+                uemai.classList.add("red");
+                sitamai.classList.add("red");
+                hidarimai.classList.add("red");
+                migimai.classList.add("blue");
+                uemai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[0];
+                migimai.textContent = map;
+              }
+            } else if (horaWho === 2) {
+              if (migi.classList.contains("ton")) {
+                tenM += pay[0];
+                tenS += pay[1];
+                tenH += pay[1];
+                tenU += map;
+                migimai.classList.add("red");
+                sitamai.classList.add("red");
+                hidarimai.classList.add("red");
+                uemai.classList.add("blue");
+                migimai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[1];
+                uemai.textContent = map;
+              } else if (sita.classList.contains("ton")) {
+                tenM += pay[1];
+                tenS += pay[0];
+                tenH += pay[1];
+                tenU += map;
+                migimai.classList.add("red");
+                sitamai.classList.add("red");
+                hidarimai.classList.add("red");
+                uemai.classList.add("blue");
+                migimai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[1];
+                uemai.textContent = map;
+              } else if (hidari.classList.contains("ton")) {
+                tenM += pay[1];
+                tenS += pay[1];
+                tenH += pay[0];
+                tenU += map;
+                migimai.classList.add("red");
+                sitamai.classList.add("red");
+                hidarimai.classList.add("red");
+                uemai.classList.add("blue");
+                migimai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[0];
+                uemai.textContent = map;
+              }
+            } else if (horaWho === 3) {
+              if (migi.classList.contains("ton")) {
+                tenM += pay[0];
+                tenH += pay[1];
+                tenU += pay[1];
+                tenS += map;
+                migimai.classList.add("red");
+                uemai.classList.add("red");
+                hidarimai.classList.add("red");
+                sitamai.classList.add("blue");
+                migimai.textContent = "+" + pay[0];
+                hidarimai.textContent = "+" + pay[1];
+                uemai.textContent = "+" + pay[1];
+                sitamai.textContent = map;
+              } else if (hidari.classList.contains("ton")) {
+                tenM += pay[1];
+                tenH += pay[0];
+                tenU += pay[1];
+                tenS += map;
+                migimai.classList.add("red");
+                uemai.classList.add("red");
+                hidarimai.classList.add("red");
+                sitamai.classList.add("blue");
+                migimai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[0];
+                uemai.textContent = "+" + pay[1];
+                sitamai.textContent = map;
+              } else if (ue.classList.contains("ton")) {
+                tenM += pay[1];
+                tenH += pay[1];
+                tenU += pay[0];
+                tenS += map;
+                migimai.classList.add("red");
+                uemai.classList.add("red");
+                hidarimai.classList.add("red");
+                sitamai.classList.add("blue");
+                migimai.textContent = "+" + pay[1];
+                hidarimai.textContent = "+" + pay[1];
+                uemai.textContent = "+" + pay[0];
+                sitamai.textContent = map;
+              }
+            } else if (horaWho === 4) {
+              if (migi.classList.contains("ton")) {
+                tenM += pay[0];
+                tenS += pay[1];
+                tenU += pay[1];
+                tenH += map;
+                migimai.classList.add("red");
+                sitamai.classList.add("red");
+                uemai.classList.add("red");
+                hidarimai.classList.add("blue");
+                migimai.textContent = "+" + pay[0];
+                sitamai.textContent = "+" + pay[1];
+                uemai.textContent = "+" + pay[1];
+                hidarimai.textContent = map;
+              } else if (sita.classList.contains("ton")) {
+                tenM += pay[1];
+                tenS += pay[0];
+                tenU += pay[1];
+                tenH += map;
+                migimai.classList.add("red");
+                sitamai.classList.add("red");
+                uemai.classList.add("red");
+                hidarimai.classList.add("blue");
+                migimai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[0];
+                uemai.textContent = "+" + pay[1];
+                hidarimai.textContent = map;
+              } else if (ue.classList.contains("ton")) {
+                tenM += pay[1];
+                tenS += pay[1];
+                tenU += pay[0];
+                tenH += map;
+                migimai.classList.add("red");
+                sitamai.classList.add("red");
+                uemai.classList.add("red");
+                hidarimai.classList.add("blue");
+                migimai.textContent = "+" + pay[1];
+                sitamai.textContent = "+" + pay[1];
+                uemai.textContent = "+" + pay[0];
+                hidarimai.textContent = map;
+              }
+            }
+            migimai.classList.remove("off");
+            hidarimai.classList.remove("off");
+            sitamai.classList.remove("off");
+            if (yonsan === 4) {
+              uemai.classList.remove("off");
+            }
+          }
+        }
+        tokuten.classList.add("off");
+        tokutentop.classList.add("off");
+        saiarea.classList.remove("off");
+        tokutenKettei.classList.add("off");
+        tokutenKetteiK.classList.add("off");
+        centermu.classList.add("off");
+        centerms.classList.add("off");
+        riboM.classList.add("off");
+        riboU.classList.add("off");
+        riboH.classList.add("off");
+        riboS.classList.add("off");
+        update();
+        setTimeout(() => {
+          migimai.classList.remove("red");
+          migimai.classList.remove("blue");
+          migimai.classList.add("off");
+          hidarimai.classList.remove("red");
+          hidarimai.classList.remove("blue");
+          hidarimai.classList.add("off");
+          uemai.classList.remove("red");
+          uemai.classList.remove("blue");
+          uemai.classList.add("off");
+          sitamai.classList.remove("red");
+          sitamai.classList.remove("blue");
+          sitamai.classList.add("off");
+          saiarea.classList.remove("notclick");
+          sai1.classList.remove("off");
+          sai2.classList.remove("off");
+          saiareaB = 1;
+          me1.classList.remove(...saiclasses);
+          me2.classList.remove(...saiclasses);
+          rihon = 0;
+          rikyo = 0;
+          kyotakuRm.textContent = "×" + rikyo;
+          if (select1.value !== "21") {
+            if (oya === 1) {
+              honba += 1;
+              kyotakuHm.textContent = "×" + honba;
+              if (((yonsan <= kyoku && nansyu === 1) || (yonsan <= kyoku / 2 && nansyu === 2)) && (yonsan === 4 ? (tenM >= agariten || tenU >= agariten || tenS >= agariten || tenH >= agariten) : (tenM >= agariten || tenS >= agariten || tenH >= agariten))) {
+                syukyoku();
+              }
+            } else {
+              if (((yonsan <= kyoku && nansyu === 1) || (yonsan <= kyoku / 2 && nansyu === 2)) && (yonsan === 4 ? (tenM >= agariten || tenU >= agariten || tenS >= agariten || tenH >= agariten) : (tenM >= agariten || tenS >= agariten || tenH >= agariten))) {
+                syukyoku();
+              } else {
+                honba = 0;
+                kyotakuHm.textContent = "×" + honba;
+                kyoku += 1;
+                nextH(migi);
+                nextH(ue);
+                nextH(sita);
+                nextH(hidari);
+                start += 1;
+                if (start === 5) start = 1;
+              }
+            }
+          }
+          if ((yonsan === 4 ? (tenM <= 0 || tenU <= 0 || tenH <= 0 || tenS <= 0) : (tenM <= 0 || tenH <= 0 || tenS <= 0)) && sw3.classList.contains("on")) {
+            syukyoku();
+          }
+          oya = 0;
+        }, 5000);
+      });
+      function sentaku() {
+        select2.innerHTML = "";
+        const mode = document.querySelector('input[name="mode"]:checked')?.value;
+        let options = [];
+        if (select1.value === "1") {
+          if (mode === "1" || mode === "0") {
+            options = [30,40,50,60,70,80,90,100,110];
+          }
+        } else if (select1.value === "2") {
+          if (mode === "1") {
+            options = [20,30,40,50,60,70,80,90,100,110];
+          } else if (mode === "0") {
+            options = [25,30,40,50,60,70,80,90,100,110];
+          }
+        } else if (select1.value === "3") {
+          if (mode === "1") {
+            options = [20,25,30,40,50,60,"70以上"];
+          } else if (mode === "0") {
+            options = [25,30,40,50,60,"70以上"];
+          }
+        } else if (select1.value === "4") {
+          if (mode === "1") {
+            options = [20,25,30,"40以上"];
+          } else if (mode === "0") {
+            options = [25,30,"40以上"];
+        }
+        } else {
+          options = [];
+        }
+        const defaultOption = document.createElement("option");
+        defaultOption.textContent = "符";
+        defaultOption.value = "符";
+        select2.appendChild(defaultOption);
+        options.forEach(value => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          select2.appendChild(option);
+        });
+        tokusyu.innerHTML = "";
+        let optionks = [];
+        if (select1.value > 1 && huroor === 0) {
+          if (hora === 1) {
+            optionks = ["なし","平和ツモ","七対子"];
+          } else {
+            optionks = ["なし","七対子"];
+          }
+        } else {
+         optionks = ["なし"];
+        }
+        optionks.forEach(value => {
+          const optionk = document.createElement("option");
+          optionk.value = value;
+          optionk.textContent = value;
+          tokusyu.appendChild(optionk);
+        });
+        if (select1.value > 4) {
+          huL.classList.add("off");
+          hu.classList.add("off");
+          huLk.classList.add("off");
+          huLkI.classList.add("off");
+          hukeisan.classList.add("off");
+        } else {
+          huL.classList.remove("off");
+          hu.classList.remove("off");
+          huLk.classList.remove("off");
+          huLkI.classList.remove("off");
+          hukeisan.classList.remove("off");
+        }
+      }
+      function keisanT() {
+        map = 0
+        pay = []
+        han = Number(select1.value)
+        if (tokutentopM.classList.contains("toggleT")) {
+          husuM = select2.value;
+          if (husuM === "40以上") husu = 40
+          else if (husuM === "70以上") husu = 70
+          else husu = Number(husuM)
+        } else if (tokutentopH.classList.contains("toggleT")) {
+          husu = 20;
+          if (hora === 1) {
+            husu += 2;
+          } else if (hora === 0 && huroor === 0) {
+            husu += 10;
+          }
+          ymp = Number(select11.value);
+          yap = Number(select12.value);
+          ymk = Number(select13.value);
+          yak = Number(select14.value);
+          tmp = Number(select15.value);
+          tap = Number(select16.value);
+          tmk = Number(select17.value);
+          tak = Number(select18.value);
+          husu += (ymp * 4) + (yap * 8) + (ymk * 16) + (yak * 32) + (tmp * 2) + (tap * 4) + (tmk * 8) + (tak * 16);
+          atm = Number(select19.value);
+          if (atm === 2) {
+            husu += 2;
+          } else if (atm === 3) {
+            husu += 4;
+          }
+          mt = Number(select20.value);
+          if (mt === 2 || mt === 3 || mt === 5) {
+            husu += 2;
+          }
+          if (husu < 30) husu = 30;
+          husu = Math.ceil(husu / 10) * 10;
+          tks = select10.value;
+          if (tks === "平和ツモ") {
+            husu = 20;
+          } else if (tks === "七対子") {
+            husu = 25;
+          }
+        }
+        if (han >= 5) {
+          switch(han) {
+            case 5: base = 2000; break
+            case 6: case 7: base = 3000; break
+            case 8: case 9: case 10: base = 4000; break
+            case 11: case 12: base = 6000; break
+            case 13: base = 8000; break
+            case 14: base = 16000; break
+            case 15: base = 24000; break
+            case 16: base = 32000; break
+            case 17: base = 40000; break
+            case 18: base = 48000; break
+            case 21: base = -2000; break
+            default: base = 8000;
+          }
+        } else {
+          base = husu * (2 ** (han + 2))
+          if (base > 2000) base = 2000
+          if (sw2.classList.contains("on") && han <= 4 && base >= 1920) base = 2000
+        }
+        const ronMap = Math.ceil(base * (oya === 1 ? 6 : 4) / 100) * 100
+        if (hora === 0) {
+          map = ronMap
+          pay = [-map]
+        } else {
+          if (yonsan === 4) {
+            if (oya === 1) {
+              const p = Math.ceil(base * 2 / 100) * 100
+              pay = [-p, -p, -p]
+              map = p * 3
+            } else {
+              const pOya = Math.ceil(base * 2 / 100) * 100
+              const pKo = Math.ceil(base * 1 / 100) * 100
+              pay = [-pOya, -pKo, -pKo]
+              map = pOya + pKo * 2
+            }
+          } else {
+            const pOya4 = Math.ceil(base * 2 / 100) * 100
+            const pKo4 = Math.ceil(base * 1 / 100) * 100
+            if (sw1.classList.contains("on")) {
+              if (oya === 1) {
+                pay = [-pOya4, -pOya4]
+                map = pOya4 * 2
+              } else {
+                pay = [-pOya4, -pKo4]
+                map = pOya4 + pKo4
+              }
+            } else {
+              if (oya === 1) {
+                const p = Math.ceil((ronMap / 2) / 100) * 100
+                pay = [-p, -p]
+                map = p * 2
+              } else {
+                const pHigh = Math.ceil((ronMap / 2) / 100) * 100
+                const pLow = ronMap - pHigh
+                pay = [-pHigh, -pLow]
+                map = ronMap
+              }
+            }
+          }
+        }
+        pay = pay.map(v => -v);
+        tensuH.textContent = map;
+        huLk.textContent = husu + "符";
+      }
+      select1.addEventListener("change", () => {
+        sentaku();
+        if (han < 5) {
+          notkotei.classList.remove("off");
+        }
+        keisanT();
+      });
+      select2.addEventListener("change", () => {
+        keisanT();
+      });
+      select10.addEventListener("change", () => {
+        if (select10.value === "なし") {
+          notkotei.classList.remove("off");
+        } else {
+          notkotei.classList.add("off");
+        }
+        keisanT();
+      });
+      select11.addEventListener("change", () => {
+        sentaku();
+        keisanT();
+      });
+      select12.addEventListener("change", () => {
+        sentaku();
+        keisanT();
+      });
+      select13.addEventListener("change", () => {
+        sentaku();
+        keisanT();
+      });
+      select14.addEventListener("change", () => {
+        sentaku();
+        keisanT();
+      });
+      select15.addEventListener("change", () => {
+        sentaku();
+        keisanT();
+      });
+      select16.addEventListener("change", () => {
+        sentaku();
+        keisanT();
+      });
+      select17.addEventListener("change", () => {
+        sentaku();
+        keisanT();
+      });
+      select18.addEventListener("change", () => {
+        sentaku();
+        keisanT();
+      });
+      select19.addEventListener("change", () => {
+        sentaku();
+        keisanT();
+      });
+      select20.addEventListener("change", () => {
+        sentaku();
+        keisanT();
+      });
+      const radios = document.querySelectorAll('input[name="mode"]');
+      radios.forEach(radio => {
+        radio.addEventListener("change", (e) => {
+          hora = Number(e.target.value);
+          sentaku();
+          hozyu.classList.toggle("off");
+          if (hora === 0 && tokutentopH.classList.contains("toggleT")) {
+            huro.classList.remove("off");
+          } else {
+            huro.classList.add("off");
+          }
+          select1.innerHTML = "";
+          let optionhs = [];
+          let optionhsV = [];
+          if (hora === 1) {
+            optionhs = ["翻数","1","2","3","4","5","6,7","8,9,10","11,12","役満","二倍役満","三倍役満","四倍役満","五倍役満","六倍役満","チョンボ"];
+            optionhsV = ["0","1","2","3","4","5","6","8","11","13","14","15","16","17","18","21"];
+          } else if (hora === 0) {
+            optionhs = ["翻数","1","2","3","4","5","6,7","8,9,10","11,12","役満","二倍役満","三倍役満","四倍役満","五倍役満","六倍役満"];
+            optionhsV = ["0","1","2","3","4","5","6","8","11","13","14","15","16","17","18"];
+          }
+          optionhs.forEach((text, index) => {
+            const optionh = document.createElement("option");
+            optionh.value = optionhsV[index];
+            optionh.textContent = text;
+            select1.appendChild(optionh);
+          });
+          sentaku();
+          keisanT();
+        });
+      });
+      const radios2 = document.querySelectorAll('input[name="zyu"]');
+      radios2.forEach(radio => {
+        radio.addEventListener("change", (e) => {
+          hozyuWho = Number(e.target.value);
+        });
+      });
+      const radios3 = document.querySelectorAll('input[name="huro"]');
+      radios3.forEach(radio => {
+        radio.addEventListener("change", (e) => {
+          huroor = Number(e.target.value);
+          sentaku();
+          keisanT();
+        });
+      });
+      settei.addEventListener("click", function () {
+        setteiG.classList.remove("off");
+        setteiK.classList.remove("off");
+      });
+      setteiK.addEventListener("click", function () {
+        setteiG.classList.add("off");
+        setteiK.classList.add("off");
+      });
+      hensyu.addEventListener("click", function () {
+        hensyuG.classList.remove("off");
+        hensyuK.classList.remove("off");
+        if (yonsan === 3) {
+          uehen.classList.add("off");
+        } else {
+          uehen.classList.remove("off");
+          uehen.value = tenU;
+        }
+        migihen.value = tenM;
+        hidarihen.value = tenH;
+        sitahen.value = tenS;
+        kyokuhen.value = kyoku;
+        honbahen.value = honba;
+        kyotakuRhen.value = rikyo;
+      });
+      hensyuK.addEventListener("click", function () {
+        hensyuG.classList.add("off");
+        hensyuK.classList.add("off");
+      });
+      hensyukettei.addEventListener("click", function () {
+        tenM = Number(migihen.value);
+        tenH = Number(hidarihen.value);
+        tenS = Number(sitahen.value);
+        kyoku = Number(kyokuhen.value);
+        windIndex = Math.floor((kyoku - 1) / yonsan) % winds.length;
+        kyokuInWind = ((kyoku - 1) % yonsan) + 1;
+        centermu.textContent = winds[windIndex] + kyokuInWind + "局";
+        honba = Number(honbahen.value);
+        centerms.textContent = honba + "本場";
+        kyotakuHm.textContent = "×" + honba;
+        rikyo = Number(kyotakuRhen.value);
+        kyotakuRm.textContent = "×" + rikyo;
+        if (yonsan === 4) {
+          Number(tenU = uehen.value);
+        }
+        update();
+        hensyuG.classList.add("off");
+        hensyuK.classList.add("off");
+      });
+      ryukyoku.addEventListener("click", function () {
+        ryukyokuG.classList.remove("off");
+        ryukyokuK.classList.remove("off");
+        totyuryu.classList.remove("off");
+        huturyu.classList.remove("off");
+        huturyukettei.classList.add("off");
+        tenpaiM.classList.add("off");
+        tenpaiS.classList.add("off");
+        tenpaiH.classList.add("off");
+        if (yonsan === 4) {
+          tenpaiU.classList.add("off");
+        }
+      });
+      ryukyokuK.addEventListener("click", function () {
+        ryukyokuG.classList.add("off");
+        ryukyokuK.classList.add("off");
+      });
+      syokiten.addEventListener("change", () => {
+        motiten = Number(syokiten.value);
+        if (kaisi === 0) {
+          tenM = motiten;
+          tenU = motiten;
+          tenH = motiten;
+          tenS = motiten;
+          update();
+        }
+        savedata();
+      });
+      hituyouten.addEventListener("change", () => {
+        agariten = Number(hituyouten.value);
+        savedata();
+      });
+      sw1.addEventListener("click", () => {
+        sw1.classList.toggle("on");
+        swS1.classList.toggle("on");
+        savedata();
+        keisanT();
+      });
+      sw2.addEventListener("click", () => {
+        sw2.classList.toggle("on");
+        swS2.classList.toggle("on");
+        savedata();
+        keisanT();
+      });
+      sw3.addEventListener("click", () => {
+        sw3.classList.toggle("on");
+        swS3.classList.toggle("on");
+        savedata();
+      });
+      totyuryu.addEventListener("click", () => {
+        if (((yonsan <= kyoku && nansyu === 1) || (yonsan <= kyoku / 2 && nansyu === 2)) && (yonsan === 4 ? (tenM >= agariten || tenU >= agariten || tenS >= agariten || tenH >= agariten) : (tenM >= agariten || tenS >= agariten || tenH >= agariten))) {
+          syukyoku();
+        } else {
+          centermu.classList.add("off");
+          centerms.classList.add("off");
+          saiarea.classList.remove("notclick");
+          saiarea.classList.remove("off");
+          sai1.classList.remove("off");
+          sai2.classList.remove("off");
+          saiareaB = 1;
+          tokutenKettei.classList.add("off");
+          tokutenKetteiK.classList.add("off");
+          me1.classList.remove(...saiclasses);
+          me2.classList.remove(...saiclasses);
+          kesuB();
+          riboM.classList.add("off");
+          riboU.classList.add("off");
+          riboH.classList.add("off");
+          riboS.classList.add("off");
+          honba += 1;
+          kyotakuHm.textContent = "×" + honba;
+          rikyo += rihon;
+          kyotakuRm.textContent = "×" + rikyo;
+          rihon = 0;
+        }
+      });
+      huturyu.addEventListener("click", () => {
+        huturyu.classList.add("off");
+        totyuryu.classList.add("off");
+        nagasimankan.classList.add("off");
+        huturyukettei.classList.remove("off");
+        tenpaiM.classList.remove("off");
+        tenpaiS.classList.remove("off");
+        tenpaiH.classList.remove("off");
+        tenpaiM.classList.remove("on");
+        tenpaiS.classList.remove("on");
+        tenpaiH.classList.remove("on");
+        tenpaiMS.classList.remove("on");
+        tenpaiSS.classList.remove("on");
+        tenpaiHS.classList.remove("on");
+        if (yonsan === 4) {
+          tenpaiU.classList.remove("off");
+          tenpaiUS.classList.remove("on");
+          tenpaiU.classList.remove("on");
+        }
+      });
+      huturyukettei.addEventListener("click", () => {
+        centermu.classList.add("off");
+        centerms.classList.add("off");
+        saiarea.classList.remove("notclick");
+        saiarea.classList.remove("off");
+        sai1.classList.remove("off");
+        sai2.classList.remove("off");
+        saiareaB = 1;
+        tokutenKettei.classList.add("off");
+        tokutenKetteiK.classList.add("off");
+        me1.classList.remove(...saiclasses);
+        me2.classList.remove(...saiclasses);
+        kesuB();
+        riboM.classList.add("off");
+        riboU.classList.add("off");
+        riboH.classList.add("off");
+        riboS.classList.add("off");
+        const tenpaiTargets = [
+          { on: tenpaiM.classList.contains("on"), key: "M" },
+          ...(yonsan === 4 ? [{ on: tenpaiU.classList.contains("on"), key: "U" }] : []),
+          { on: tenpaiH.classList.contains("on"), key: "H" },
+          { on: tenpaiS.classList.contains("on"), key: "S" }
+        ];
+        const tenpaiCount = tenpaiTargets.filter((target) => target.on).length;
+        if (tenpaiCount > 0 && tenpaiCount < tenpaiTargets.length) {
+          let gain = 0;
+          let loss = 0;
+          if (tenpaiTargets.length === 3) {
+            gain = 1000 * (3 - tenpaiCount);
+            loss = 1000 * tenpaiCount;
+          } else {
+            gain = Math.floor(3000 / tenpaiCount);
+            loss = Math.floor(3000 / (tenpaiTargets.length - tenpaiCount));
+          }
+          tenpaiTargets.forEach((target) => {
+            if (target.on) {
+              if (target.key === "M") {
+                tenM += gain;
+              } else if (target.key === "U") {
+                tenU += gain;
+              } else if (target.key === "H") {
+                tenH += gain;
+              } else if (target.key === "S") {
+                tenS += gain;
+              }
+            } else {
+              if (target.key === "M") {
+                tenM -= loss;
+              } else if (target.key === "U") {
+                tenU -= loss;
+              } else if (target.key === "H") {
+                tenH -= loss;
+              } else if (target.key === "S") {
+                tenS -= loss;
+              }
+            }
+          });
+          update();
+        }
+        if ((migi.classList.contains("ton") && tenpaiM.classList.contains("on")) || (ue.classList.contains("ton") && tenpaiU.classList.contains("on")) || (hidari.classList.contains("ton") && tenpaiH.classList.contains("on")) || (sita.classList.contains("ton") && tenpaiS.classList.contains("on"))) {
+          honba += 1;
+          kyotakuHm.textContent = "×" + honba;
+          rikyo += rihon;
+          kyotakuRm.textContent = "×" + rikyo;
+          rihon = 0;
+        } else {
+          if (((yonsan <= kyoku && nansyu === 1) || (yonsan <= kyoku / 2 && nansyu === 2)) && (yonsan === 4 ? (tenM >= agariten || tenU >= agariten || tenS >= agariten || tenH >= agariten) : (tenM >= agariten || tenS >= agariten || tenH >= agariten))) {
+            syukyoku();
+          } else {
+            if ((yonsan <= kyoku && nansyu === 1) || (yonsan <= kyoku / 2 && nansyu === 2)) {
+              honba = 0;
+              kyotakuHm.textContent = "×" + honba;
+              kyoku += 1;
+              rikyo += rihon;
+              kyotakuRm.textContent = "×" + rikyo;
+              rihon = 0;
+              nextH(migi);
+              nextH(ue);
+              nextH(sita);
+              nextH(hidari);
+              if (start === 5) start = 1;
+            } else {
+              honba = 0;
+              kyotakuHm.textContent = "×" + honba;
+              kyoku += 1;
+              rikyo += rihon;
+              kyotakuRm.textContent = "×" + rikyo;
+              rihon = 0;
+              nextH(migi);
+              nextH(ue);
+              nextH(sita);
+              nextH(hidari);
+              if (start === 5) start = 1;
+            }
+          }
+        }
+      });
+      tenpaiM.addEventListener("click", () => {
+        tenpaiM.classList.toggle("on");
+        tenpaiMS.classList.toggle("on");
+      });
+      tenpaiU.addEventListener("click", () => {
+        tenpaiU.classList.toggle("on");
+        tenpaiUS.classList.toggle("on");
+      });
+      tenpaiS.addEventListener("click", () => {
+        tenpaiS.classList.toggle("on");
+        tenpaiSS.classList.toggle("on");
+      });
+      tenpaiH.addEventListener("click", () => {
+        tenpaiH.classList.toggle("on");
+        tenpaiHS.classList.toggle("on");
+      });
+      nagasimankan.addEventListener("click", () => {
+        
+      });
+    </script>
+  </body>
+</html>
