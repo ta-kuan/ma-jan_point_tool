@@ -3153,6 +3153,10 @@
       });
       kettei.addEventListener("click", function () {
         han = Number(select1.value);
+        if (multipleRonRecords.length > 0 && hora === 0 && hozyuWho !== 0) {
+          const currentPayer = absolutePayer(horaWho, hozyuWho);
+          if (currentPayer !== multipleRonPayer) { alert("複数ロンでは同じ放銃者を選択してください。"); return; }
+        }
         if (Number.isFinite(map) && ((tokutentopH.classList.contains("toggleT") && (han >= 5 || (0 < han && han < 5 && ((tokusyu.value !== "なし") || (tokusyu.value === "なし" && select19.value !== "0" && select20.value !== "0" && validMeldInput()))))) || (tokutentopM.classList.contains("toggleT") && han > 0 && ((0 < han && han < 5 && select2.value !== "符") || (han >= 5))) || (tokutentopC.classList.contains("toggleT") && manualInputValid))) {
           if (hora === 1 || hozyuWho !== 0) {
             tokutenKettei.classList.remove("off");
@@ -3191,8 +3195,23 @@
         tokutenKetteiK.classList.add("off");
       });
       kyanseru.addEventListener("click", function () {
+        resetMultipleRon();
         tokutenKettei.classList.add("off");
         tokutenKetteiK.classList.add("off");
+      });
+      hukusu.addEventListener("click", function () {
+        if (hora !== 0 || select1.value === "21" || !Number.isFinite(map) || pay.length !== 1 || hozyuWho === 0) return;
+        const payer = absolutePayer(horaWho, hozyuWho);
+        if (multipleRonRecords.length === 0) multipleRonPayer = payer;
+        if (payer !== multipleRonPayer) { alert("複数ロンでは同じ放銃者を選択してください。"); return; }
+        multipleRonRecords.push({winner:horaWho,payer:payer,map:Number(map),isOya:oya===1});
+        tokuten.classList.add("off");
+        tokutentop.classList.add("off");
+        tokutenKettei.classList.add("off");
+        tokutenKetteiK.classList.add("off");
+        hukusu.classList.add("off");
+        if (multipleRonRecords.length >= activePlayerKeys().length - 1) finishMultipleRon(multipleRonRecords.slice());
+        else showNextRonCandidates();
       });
       kakutei.addEventListener("click", function () {
         if (hora === 1 && select1.value === "21") {
@@ -3215,6 +3234,13 @@
           Object.entries(rihoByPlayer).forEach(([key, amount]) => { if (amount > 0) addPlayerPoints(Number(key), amount * 1000); });
           rihon = 0;
           Object.keys(rihoByPlayer).forEach((key) => rihoByPlayer[key] = 0);
+        }
+        if (multipleRonRecords.length > 0 && hora === 0) {
+          const payer = absolutePayer(horaWho, hozyuWho);
+          if (payer !== multipleRonPayer) { alert("複数ロンでは同じ放銃者を選択してください。"); return; }
+          multipleRonRecords.push({winner:horaWho,payer:payer,map:Number(map),isOya:oya===1});
+          finishMultipleRon(multipleRonRecords.slice());
+          return;
         }
         if (hora === 0) {
           if (horaWho === 1) {
